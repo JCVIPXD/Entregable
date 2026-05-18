@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pedidos Especiales | La Espiga de Oro Waza</title>
+    <meta name="description" content="Gestión de pedidos especiales y por encargo." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.21.16/dist/css/uikit.min.css" />
+    <link rel="stylesheet" href="./orders-theme.css" />
+</head>
+
+<body class="orders-page">
+    <div class="bg-grain" aria-hidden="true"></div>
+
+    <!-- Header -->
+    <header class="orders-header uk-padding">
+        <div class="uk-container uk-container-large">
+            <div class="uk-flex uk-flex-between uk-flex-middle">
+                <div>
+                    <h1 class="uk-margin-remove">Pedidos Especiales</h1>
+                    <p class="uk-text-muted uk-margin-remove-top">Gestión de encargas y pedidos personalizados</p>
+                </div>
+                <a href="./dashboard.html" class="uk-button uk-button-default">Atrás</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="uk-container uk-container-large uk-padding">
+        <!-- Resumen de Estados -->
+        <section class="orders-summary uk-margin-large-bottom" aria-labelledby="resumenTitle">
+            <h2 id="resumenTitle" class="uk-heading-line"><span>📋 Estado de Pedidos</span></h2>
+            <div class="uk-grid-small" uk-grid>
+                <div class="uk-width-1-1@s uk-width-1-4@m">
+                    <div class="summary-card uk-card uk-card-body">
+                        <p class="uk-text-small uk-text-uppercase uk-margin-remove">Pendientes</p>
+                        <div class="uk-text-large uk-margin-small-top text-warning">3</div>
+                    </div>
+                </div>
+                <div class="uk-width-1-1@s uk-width-1-4@m">
+                    <div class="summary-card uk-card uk-card-body">
+                        <p class="uk-text-small uk-text-uppercase uk-margin-remove">En Producción</p>
+                        <div class="uk-text-large uk-margin-small-top text-info">2</div>
+                    </div>
+                </div>
+                <div class="uk-width-1-1@s uk-width-1-4@m">
+                    <div class="summary-card uk-card uk-card-body">
+                        <p class="uk-text-small uk-text-uppercase uk-margin-remove">Listos para Entrega</p>
+                        <div class="uk-text-large uk-margin-small-top text-success">1</div>
+                    </div>
+                </div>
+                <div class="uk-width-1-1@s uk-width-1-4@m">
+                    <div class="summary-card uk-card uk-card-body">
+                        <p class="uk-text-small uk-text-uppercase uk-margin-remove">Entregados (Hoy)</p>
+                        <div class="uk-text-large uk-margin-small-top text-gold">4</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tabs: Registrar / Listar -->
+        <div uk-tabs="active: 0">
+            <ul class="uk-tab uk-margin-bottom">
+                <li><a href="#" class="tab-link">Registrar Nuevo Pedido</a></li>
+                <li><a href="#" class="tab-link">Todos los Pedidos</a></li>
+            </ul>
+
+            <!-- TAB 1: Registrar Pedido -->
+            <div id="tab-registrar" class="uk-margin-bottom">
+                <div class="uk-card uk-card-default uk-card-body orders-form">
+                    <h3 class="uk-heading-divider">Nuevo Encargo</h3>
+
+                    <form id="orderForm" class="uk-form-stacked">
+                        <!-- Datos del Cliente -->
+                        <fieldset>
+                            <legend class="uk-text-bold uk-text-uppercase uk-text-small uk-margin-bottom">Datos del
+                                Cliente</legend>
+                            <div class="uk-grid-small" uk-grid>
+                                <div class="uk-width-1-1@s uk-width-1-2@m">
+                                    <label class="uk-form-label" for="clientName">Nombre Cliente</label>
+                                    <input class="uk-input" id="clientName" type="text" placeholder="Ej: Juan González"
+                                        required />
+                                </div>
+                                <div class="uk-width-1-1@s uk-width-1-2@m">
+                                    <label class="uk-form-label" for="clientPhone">Teléfono</label>
+                                    <input class="uk-input" id="clientPhone" type="tel" placeholder="+34 634 123 456"
+                                        required />
+                                </div>
+                                <div class="uk-width-1-1">
+                                    <label class="uk-form-label" for="clientEmail">Email (opcional)</label>
+                                    <input class="uk-input" id="clientEmail" type="email"
+                                        placeholder="correo@ejemplo.com" />
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <!-- Detalle del Pedido -->
+                        <fieldset class="uk-margin-top">
+                            <legend class="uk-text-bold uk-text-uppercase uk-text-small uk-margin-bottom">Detalle del
+                                Encargo</legend>
+                            <div class="uk-grid-small" uk-grid>
+                                <div class="uk-width-1-1@s uk-width-1-2@m">
+                                    <label class="uk-form-label" for="productType">Tipo de Producto</label>
+                                    <select class="uk-select" id="productType" required>
+                                        <option value="">Selecciona tipo...</option>
+                                        <option value="torta">Torta Personalizada</option>
+                                        <option value="pastel">Pastel Especial</option>
+                                        <option value="pan-artesanal">Pan Artesanal</option>
+                                        <option value="variado">Surtido Variado</option>
+                                    </select>
+                                </div>
+                                <div class="uk-width-1-1@s uk-width-1-2@m">
+                                    <label class="uk-form-label" for="cantidad">Cantidad (unidades)</label>
+                                    <input class="uk-input" id="cantidad" type="number" placeholder="1" min="1"
+                                        required />
+                                </div>
+                                <div class="uk-width-1-1">
+                                    <label class="uk-form-label" for="detalles">Detalles y Especificaciones</label>
+                                    <textarea class="uk-textarea" id="detalles" rows="3"
+                                        placeholder="Ej: Torta de chocolate con relleno de frutas, decoraciones especiales..."></textarea>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <!-- Fechas y Anticipo -->
+                        <fieldset class="uk-margin-top">
+                            <legend class="uk-text-bold uk-text-uppercase uk-text-small uk-margin-bottom">Entrega y Pago
+                            </legend>
+                            <div class="uk-grid-small" uk-grid>
+                                <div class="uk-width-1-1@s uk-width-1-2@m">
+                                    <label class="uk-form-label" for="fechaEntrega">Fecha Entrega</label>
+                                    <input class="uk-input" id="fechaEntrega" type="date" required />
+                                </div>
+                                <div class="uk-width-1-1@s uk-width-1-2@m">
+                                    <label class="uk-form-label" for="anticipoPct">Anticipo (%)</label>
+                                    <input class="uk-input" id="anticipoPct" type="number" placeholder="30" min="0"
+                                        max="100" value="30" />
+                                </div>
+                                <div class="uk-width-1-1@s uk-width-1-2@m">
+                                    <label class="uk-form-label" for="precioTotal">Precio Total (€)</label>
+                                    <input class="uk-input" id="precioTotal" type="number" placeholder="0.00" min="0"
+                                        step="0.01" required />
+                                </div>
+                                <div class="uk-width-1-1@s uk-width-1-2@m">
+                                    <label class="uk-form-label" for="anticipoMonto">Anticipo a Pagar</label>
+                                    <input class="uk-input" id="anticipoMonto" type="number" placeholder="0.00"
+                                        readonly />
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <button type="submit" class="uk-button uk-button-primary uk-width-1-1 uk-margin-top">
+                            Registrar Encargo
+                        </button>
+                        <p id="orderStatus" class="orders-status uk-margin-small-top" role="status" aria-live="polite">
+                        </p>
+                    </form>
+                </div>
+            </div>
+
+            <!-- TAB 2: Todos los Pedidos -->
+            <div id="tab-listado" class="uk-margin-bottom">
+                <div class="uk-card uk-card-default">
+                    <table class="uk-table uk-table-hover uk-table-divider">
+                        <thead>
+                            <tr class="table-header">
+                                <th>ID</th>
+                                <th>Cliente</th>
+                                <th>Producto</th>
+                                <th>Fecha Entrega</th>
+                                <th>Anticipo</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersList">
+                            <tr>
+                                <td>#PED-001</td>
+                                <td>María García</td>
+                                <td>Torta Chocolate 1Kg</td>
+                                <td>20/05/2026</td>
+                                <td>€45.00 (Pagado)</td>
+                                <td><span class="uk-badge uk-badge-warning">En Producción</span></td>
+                                <td>
+                                    <button class="uk-button uk-button-small uk-button-default">Editar</button>
+                                    <button class="uk-button uk-button-small uk-button-secondary">Cambiar
+                                        Estado</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#PED-002</td>
+                                <td>Carlos López</td>
+                                <td>Pan Artesanal Surtido</td>
+                                <td>19/05/2026</td>
+                                <td>€20.00 (Pendiente)</td>
+                                <td><span class="uk-badge uk-badge-success">Listo para Entrega</span></td>
+                                <td>
+                                    <button class="uk-button uk-button-small uk-button-default">Editar</button>
+                                    <button class="uk-button uk-button-small uk-button-secondary">Cambiar
+                                        Estado</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#PED-003</td>
+                                <td>Sofía Martínez</td>
+                                <td>Torta Fondant Personalizada</td>
+                                <td>25/05/2026</td>
+                                <td>€60.00 (Pagado)</td>
+                                <td><span class="uk-badge">Pendiente</span></td>
+                                <td>
+                                    <button class="uk-button uk-button-small uk-button-default">Editar</button>
+                                    <button class="uk-button uk-button-small uk-button-secondary">Cambiar
+                                        Estado</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#PED-004</td>
+                                <td>Antonio Ruiz</td>
+                                <td>Surtido Variado 2Kg</td>
+                                <td>18/05/2026</td>
+                                <td>€30.00 (Pagado)</td>
+                                <td><span class="uk-badge uk-badge-secondary">Entregado</span></td>
+                                <td>
+                                    <button class="uk-button uk-button-small uk-button-default">Editar</button>
+                                    <button class="uk-button uk-button-small uk-button-secondary">Ver Detalles</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#PED-005</td>
+                                <td>Elena Herrera</td>
+                                <td>Pastel Especial Vainilla</td>
+                                <td>22/05/2026</td>
+                                <td>€35.00 (Pendiente)</td>
+                                <td><span class="uk-badge uk-badge-warning">En Producción</span></td>
+                                <td>
+                                    <button class="uk-button uk-button-small uk-button-default">Editar</button>
+                                    <button class="uk-button uk-button-small uk-button-secondary">Cambiar
+                                        Estado</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Próximos a Vencer -->
+        <section class="uk-margin-large-top" aria-labelledby="proximosTitle">
+            <h2 id="proximosTitle" class="uk-heading-line"><span>⏰ Próximos a Vencer</span></h2>
+            <div class="uk-grid-small" uk-grid>
+                <div class="uk-width-1-1@s uk-width-1-3@m">
+                    <div class="uk-card uk-card-body uk-background-danger-light">
+                        <p class="uk-text-small"><strong>#PED-003</strong> - Sofía Martínez</p>
+                        <p class="uk-text-small uk-margin-small-top">Torta Fondant Personalizada</p>
+                        <p class="uk-text-bold uk-margin-small-top uk-text-danger">Entrega: 25/05/2026 (8 días)</p>
+                    </div>
+                </div>
+                <div class="uk-width-1-1@s uk-width-1-3@m">
+                    <div class="uk-card uk-card-body uk-background-warning-light">
+                        <p class="uk-text-small"><strong>#PED-005</strong> - Elena Herrera</p>
+                        <p class="uk-text-small uk-margin-small-top">Pastel Especial Vainilla</p>
+                        <p class="uk-text-bold uk-margin-small-top uk-text-warning">Entrega: 22/05/2026 (5 días)</p>
+                    </div>
+                </div>
+                <div class="uk-width-1-1@s uk-width-1-3@m">
+                    <div class="uk-card uk-card-body uk-background-success-light">
+                        <p class="uk-text-small"><strong>#PED-001</strong> - María García</p>
+                        <p class="uk-text-small uk-margin-small-top">Torta Chocolate 1Kg</p>
+                        <p class="uk-text-bold uk-margin-small-top uk-text-success">Entrega: 20/05/2026 (3 días - En
+                            Producción)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="./app.js"></script>
+    <script src="./orders-app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.21.16/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.21.16/dist/js/uikit-icons.min.js"></script>
+</body>
+
+</html>

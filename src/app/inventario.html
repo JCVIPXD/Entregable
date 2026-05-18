@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inventario | La Espiga de Oro Waza</title>
+    <meta name="description" content="Gestión de insumos y movimientos de inventario." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.21.16/dist/css/uikit.min.css" />
+    <link rel="stylesheet" href="./inventory-theme.css" />
+</head>
+
+<body class="inventory-page">
+    <div class="bg-grain" aria-hidden="true"></div>
+
+    <!-- Header -->
+    <header class="inventory-header uk-padding">
+        <div class="uk-container uk-container-large">
+            <div class="uk-flex uk-flex-between uk-flex-middle">
+                <div>
+                    <h1 class="uk-margin-remove">Inventario de Insumos</h1>
+                    <p class="uk-text-muted uk-margin-remove-top">Gestiona movimientos y alertas de stock</p>
+                </div>
+                <a href="./dashboard.html" class="uk-button uk-button-default">Atrás</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="uk-container uk-container-large uk-padding">
+        <!-- Alertas de Stock Crítico -->
+        <section class="stock-alerts uk-margin-large-bottom" aria-labelledby="alertasTitle">
+            <h2 id="alertasTitle" class="uk-heading-line"><span>⚠️ Stock Crítico</span></h2>
+            <div class="uk-grid-small" uk-grid>
+                <div class="uk-width-1-1@s uk-width-1-3@m">
+                    <div class="alert-card uk-card uk-card-body uk-background-danger">
+                        <p class="uk-text-small uk-text-uppercase uk-margin-remove">Harina Premium</p>
+                        <div class="uk-text-large uk-margin-small-top">2.5 kg</div>
+                        <p class="uk-text-small uk-text-muted">Mínimo: 10 kg</p>
+                    </div>
+                </div>
+                <div class="uk-width-1-1@s uk-width-1-3@m">
+                    <div class="alert-card uk-card uk-card-body uk-background-warning">
+                        <p class="uk-text-small uk-text-uppercase uk-margin-remove">Levadura</p>
+                        <div class="uk-text-large uk-margin-small-top">150 g</div>
+                        <p class="uk-text-small uk-text-muted">Mínimo: 500 g</p>
+                    </div>
+                </div>
+                <div class="uk-width-1-1@s uk-width-1-3@m">
+                    <div class="alert-card uk-card uk-card-body uk-background-success">
+                        <p class="uk-text-small uk-text-uppercase uk-margin-remove">Sal Marina</p>
+                        <div class="uk-text-large uk-margin-small-top">8 kg</div>
+                        <p class="uk-text-small uk-text-muted">Mínimo: 5 kg ✓</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tabs: Registrar Movimiento / Listar Insumos -->
+        <div uk-tabs="active: 0">
+            <ul class="uk-tab uk-margin-bottom">
+                <li><a href="#" class="tab-link">Registrar Movimiento</a></li>
+                <li><a href="#" class="tab-link">Listado de Insumos</a></li>
+            </ul>
+
+            <!-- TAB 1: Registrar Movimiento -->
+            <div id="tab-registrar" class="uk-margin-bottom">
+                <div class="uk-card uk-card-default uk-card-body inventory-form">
+                    <h3 class="uk-heading-divider">Nuevo Movimiento</h3>
+
+                    <form id="movementForm" class="uk-form-stacked">
+                        <div class="uk-grid-small" uk-grid>
+                            <div class="uk-width-1-1@s uk-width-1-3@m">
+                                <label class="uk-form-label" for="insumoSelect">Insumo</label>
+                                <select class="uk-select" id="insumoSelect" required>
+                                    <option value="">Selecciona insumo...</option>
+                                    <option value="harina">Harina Premium</option>
+                                    <option value="levadura">Levadura</option>
+                                    <option value="sal">Sal Marina</option>
+                                    <option value="mantequilla">Mantequilla</option>
+                                </select>
+                            </div>
+                            <div class="uk-width-1-1@s uk-width-1-3@m">
+                                <label class="uk-form-label" for="tipoMovimiento">Tipo</label>
+                                <select class="uk-select" id="tipoMovimiento" required>
+                                    <option value="">Selecciona tipo...</option>
+                                    <option value="entrada">📥 Entrada (Compra)</option>
+                                    <option value="salida">📤 Salida (Uso/Venta)</option>
+                                    <option value="ajuste">🔧 Ajuste</option>
+                                </select>
+                            </div>
+                            <div class="uk-width-1-1@s uk-width-1-3@m">
+                                <label class="uk-form-label" for="cantidad">Cantidad</label>
+                                <input class="uk-input" id="cantidad" type="number" placeholder="0.00" min="0"
+                                    step="0.1" required />
+                            </div>
+                        </div>
+
+                        <div class="uk-margin-top">
+                            <label class="uk-form-label" for="observaciones">Observaciones (opcional)</label>
+                            <textarea class="uk-textarea" id="observaciones" rows="2"
+                                placeholder="Ej: Recepción de proveedor #123..."></textarea>
+                        </div>
+
+                        <button type="submit" class="uk-button uk-button-primary uk-width-1-1 uk-margin-top">
+                            Registrar Movimiento
+                        </button>
+                        <p id="movementStatus" class="inventory-status uk-margin-small-top" role="status"
+                            aria-live="polite"></p>
+                    </form>
+                </div>
+            </div>
+
+            <!-- TAB 2: Listado de Insumos -->
+            <div id="tab-listado" class="uk-margin-bottom">
+                <div class="uk-card uk-card-default">
+                    <table class="uk-table uk-table-hover uk-table-divider">
+                        <thead>
+                            <tr class="table-header">
+                                <th>Insumo</th>
+                                <th>Unidad</th>
+                                <th>Stock Actual</th>
+                                <th>Stock Mínimo</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="insumosList">
+                            <tr>
+                                <td>Harina Premium</td>
+                                <td>kg</td>
+                                <td class="text-danger">2.5</td>
+                                <td>10</td>
+                                <td><span class="uk-badge uk-badge-danger">Crítico</span></td>
+                                <td>
+                                    <button class="uk-button uk-button-small uk-button-default">Editar</button>
+                                    <button class="uk-button uk-button-small uk-button-secondary">Ver
+                                        Movimientos</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Levadura</td>
+                                <td>g</td>
+                                <td class="text-warning">150</td>
+                                <td>500</td>
+                                <td><span class="uk-badge uk-badge-warning">Bajo</span></td>
+                                <td>
+                                    <button class="uk-button uk-button-small uk-button-default">Editar</button>
+                                    <button class="uk-button uk-button-small uk-button-secondary">Ver
+                                        Movimientos</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Sal Marina</td>
+                                <td>kg</td>
+                                <td class="text-success">8</td>
+                                <td>5</td>
+                                <td><span class="uk-badge uk-badge-success">Normal</span></td>
+                                <td>
+                                    <button class="uk-button uk-button-small uk-button-default">Editar</button>
+                                    <button class="uk-button uk-button-small uk-button-secondary">Ver
+                                        Movimientos</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Mantequilla</td>
+                                <td>kg</td>
+                                <td class="text-success">5.2</td>
+                                <td>3</td>
+                                <td><span class="uk-badge uk-badge-success">Normal</span></td>
+                                <td>
+                                    <button class="uk-button uk-button-small uk-button-default">Editar</button>
+                                    <button class="uk-button uk-button-small uk-button-secondary">Ver
+                                        Movimientos</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Historial Reciente -->
+        <section class="uk-margin-large-top" aria-labelledby="historialTitle">
+            <h2 id="historialTitle" class="uk-heading-line"><span>Últimos Movimientos</span></h2>
+            <div class="uk-card uk-card-default">
+                <table class="uk-table uk-table-hover uk-table-divider">
+                    <thead>
+                        <tr class="table-header">
+                            <th>Fecha</th>
+                            <th>Insumo</th>
+                            <th>Tipo</th>
+                            <th>Cantidad</th>
+                            <th>Usuario</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>17/05/2026 14:32</td>
+                            <td>Harina Premium</td>
+                            <td><span class="uk-badge">Entrada</span></td>
+                            <td>+5 kg</td>
+                            <td>Admin</td>
+                        </tr>
+                        <tr>
+                            <td>17/05/2026 12:45</td>
+                            <td>Levadura</td>
+                            <td><span class="uk-badge uk-badge-warning">Salida</span></td>
+                            <td>-50 g</td>
+                            <td>Panadero</td>
+                        </tr>
+                        <tr>
+                            <td>17/05/2026 10:20</td>
+                            <td>Sal Marina</td>
+                            <td><span class="uk-badge uk-badge-secondary">Ajuste</span></td>
+                            <td>±2 kg</td>
+                            <td>Encargado</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="./app.js"></script>
+    <script src="./inventory-app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.21.16/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.21.16/dist/js/uikit-icons.min.js"></script>
+</body>
+
+</html>

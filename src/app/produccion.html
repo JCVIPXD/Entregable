@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Producción | La Espiga de Oro Waza</title>
+    <meta name="description" content="Plan diario de producción y registro de cantidades." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.21.16/dist/css/uikit.min.css" />
+    <link rel="stylesheet" href="./production-theme.css" />
+</head>
+
+<body class="production-page">
+    <div class="bg-grain" aria-hidden="true"></div>
+
+    <!-- Header -->
+    <header class="production-header uk-padding">
+        <div class="uk-container uk-container-large">
+            <div class="uk-flex uk-flex-between uk-flex-middle">
+                <div>
+                    <h1 class="uk-margin-remove">Plan de Producción</h1>
+                    <p class="uk-text-muted uk-margin-remove-top">
+                        <span id="currentDate">17 de Mayo, 2026</span>
+                    </p>
+                </div>
+                <a href="./dashboard.html" class="uk-button uk-button-default">Atrás</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="uk-container uk-container-large uk-padding">
+        <!-- Resumen del Día -->
+        <section class="production-summary uk-margin-large-bottom" aria-labelledby="resumenTitle">
+            <h2 id="resumenTitle" class="uk-heading-line"><span>📊 Resumen del Día</span></h2>
+            <div class="uk-grid-small" uk-grid>
+                <div class="uk-width-1-1@s uk-width-1-4@m">
+                    <div class="summary-card uk-card uk-card-body">
+                        <p class="uk-text-small uk-text-uppercase uk-margin-remove">Productos Planificados</p>
+                        <div class="uk-text-large uk-margin-small-top text-gold">12</div>
+                    </div>
+                </div>
+                <div class="uk-width-1-1@s uk-width-1-4@m">
+                    <div class="summary-card uk-card uk-card-body">
+                        <p class="uk-text-small uk-text-uppercase uk-margin-remove">Producción %</p>
+                        <div class="uk-text-large uk-margin-small-top text-success">92%</div>
+                    </div>
+                </div>
+                <div class="uk-width-1-1@s uk-width-1-4@m">
+                    <div class="summary-card uk-card uk-card-body">
+                        <p class="uk-text-small uk-text-uppercase uk-margin-remove">Variación</p>
+                        <div class="uk-text-large uk-margin-small-top text-warning">+5%</div>
+                    </div>
+                </div>
+                <div class="uk-width-1-1@s uk-width-1-4@m">
+                    <div class="summary-card uk-card uk-card-body">
+                        <p class="uk-text-small uk-text-uppercase uk-margin-remove">Estado</p>
+                        <div class="uk-text-large uk-margin-small-top text-success">En Curso</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tabs: Registrar / Listar -->
+        <div uk-tabs="active: 0">
+            <ul class="uk-tab uk-margin-bottom">
+                <li><a href="#" class="tab-link">Registrar Producción</a></li>
+                <li><a href="#" class="tab-link">Plan del Día</a></li>
+            </ul>
+
+            <!-- TAB 1: Registrar Producción Real -->
+            <div id="tab-registrar" class="uk-margin-bottom">
+                <div class="uk-card uk-card-default uk-card-body production-form">
+                    <h3 class="uk-heading-divider">Registrar Cantidad Producida</h3>
+
+                    <form id="productionForm" class="uk-form-stacked">
+                        <div class="uk-grid-small" uk-grid>
+                            <div class="uk-width-1-1@s uk-width-1-2@m">
+                                <label class="uk-form-label" for="productSelect">Producto</label>
+                                <select class="uk-select" id="productSelect" required>
+                                    <option value="">Selecciona producto...</option>
+                                    <option value="pan-blanco">Pan Blanco</option>
+                                    <option value="pan-integral">Pan Integral</option>
+                                    <option value="croissants">Croissants</option>
+                                    <option value="donuts">Donuts</option>
+                                    <option value="roscas">Roscas</option>
+                                </select>
+                            </div>
+                            <div class="uk-width-1-1@s uk-width-1-2@m">
+                                <label class="uk-form-label" for="cantidadProducida">Cantidad Producida
+                                    (unidades)</label>
+                                <input class="uk-input" id="cantidadProducida" type="number" placeholder="0" min="0"
+                                    required />
+                            </div>
+                        </div>
+
+                        <div class="uk-margin-top">
+                            <label class="uk-form-label" for="notas">Notas de Producción (opcional)</label>
+                            <textarea class="uk-textarea" id="notas" rows="2"
+                                placeholder="Ej: Producción retrasada por maintenance..."></textarea>
+                        </div>
+
+                        <button type="submit" class="uk-button uk-button-primary uk-width-1-1 uk-margin-top">
+                            Registrar Producción
+                        </button>
+                        <p id="productionStatus" class="production-status uk-margin-small-top" role="status"
+                            aria-live="polite"></p>
+                    </form>
+                </div>
+            </div>
+
+            <!-- TAB 2: Plan del Día -->
+            <div id="tab-plan" class="uk-margin-bottom">
+                <div class="uk-card uk-card-default">
+                    <table class="uk-table uk-table-hover uk-table-divider">
+                        <thead>
+                            <tr class="table-header">
+                                <th>Producto</th>
+                                <th>Planificado</th>
+                                <th>Producido Real</th>
+                                <th>Variación</th>
+                                <th>% Completitud</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="planList">
+                            <tr>
+                                <td><strong>Pan Blanco</strong></td>
+                                <td>100 unidades</td>
+                                <td>105</td>
+                                <td class="text-success">+5 (+5%)</td>
+                                <td>
+                                    <div class="uk-progress" role="progressbar" aria-valuenow="105" aria-valuemin="0"
+                                        aria-valuemax="100">
+                                        <div class="uk-progress-bar" style="width: 105%"></div>
+                                    </div>
+                                </td>
+                                <td><span class="uk-badge uk-badge-success">Completado</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Pan Integral</strong></td>
+                                <td>80 unidades</td>
+                                <td>75</td>
+                                <td class="text-warning">-5 (-6%)</td>
+                                <td>
+                                    <div class="uk-progress" role="progressbar" aria-valuenow="75" aria-valuemin="0"
+                                        aria-valuemax="80">
+                                        <div class="uk-progress-bar" style="width: 93.75%"></div>
+                                    </div>
+                                </td>
+                                <td><span class="uk-badge uk-badge-warning">En Curso</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Croissants</strong></td>
+                                <td>150 unidades</td>
+                                <td>142</td>
+                                <td class="text-warning">-8 (-5%)</td>
+                                <td>
+                                    <div class="uk-progress" role="progressbar" aria-valuenow="142" aria-valuemin="0"
+                                        aria-valuemax="150">
+                                        <div class="uk-progress-bar" style="width: 94.67%"></div>
+                                    </div>
+                                </td>
+                                <td><span class="uk-badge uk-badge-warning">En Curso</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Donuts</strong></td>
+                                <td>120 unidades</td>
+                                <td>118</td>
+                                <td class="text-success">-2 (-2%)</td>
+                                <td>
+                                    <div class="uk-progress" role="progressbar" aria-valuenow="118" aria-valuemin="0"
+                                        aria-valuemax="120">
+                                        <div class="uk-progress-bar" style="width: 98.33%"></div>
+                                    </div>
+                                </td>
+                                <td><span class="uk-badge uk-badge-success">Completado</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Roscas</strong></td>
+                                <td>60 unidades</td>
+                                <td>45</td>
+                                <td class="text-danger">-15 (-25%)</td>
+                                <td>
+                                    <div class="uk-progress" role="progressbar" aria-valuenow="45" aria-valuemin="0"
+                                        aria-valuemax="60">
+                                        <div class="uk-progress-bar uk-background-danger" style="width: 75%"></div>
+                                    </div>
+                                </td>
+                                <td><span class="uk-badge uk-badge-danger">Atrasado</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Análisis Comparativo -->
+        <section class="uk-margin-large-top" aria-labelledby="analisesTitle">
+            <h2 id="analisesTitle" class="uk-heading-line"><span>📈 Análisis</span></h2>
+            <div class="uk-grid-small" uk-grid>
+                <div class="uk-width-1-1@s uk-width-1-2@m">
+                    <div class="uk-card uk-card-default uk-card-body">
+                        <h4>Productos Adelantados</h4>
+                        <ul class="uk-list uk-list-bullet">
+                            <li>Pan Blanco: +5 unidades</li>
+                            <li>Donuts: -2 unidades (casi completado)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="uk-width-1-1@s uk-width-1-2@m">
+                    <div class="uk-card uk-card-default uk-card-body">
+                        <h4>Productos Atrasados</h4>
+                        <ul class="uk-list uk-list-bullet">
+                            <li class="text-danger">⚠️ Roscas: -15 unidades (75% completado)</li>
+                            <li>Pan Integral: -5 unidades (93% completado)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="./app.js"></script>
+    <script src="./production-app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.21.16/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.21.16/dist/js/uikit-icons.min.js"></script>
+</body>
+
+</html>
