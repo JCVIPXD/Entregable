@@ -103,12 +103,12 @@ CREATE TABLE IF NOT EXISTS orders (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
--- Insertar usuarios de prueba
+-- Insertar usuarios de prueba (contraseña: demo123)
 INSERT INTO users (email, password, nombre, role) VALUES
-('admin@espigadewaza.com', '$2y$10$abcdefghijklmnopqrstuvwxyz1234567890', 'Administrador', 'Administrador'),
-('encargado@espigadewaza.com', '$2y$10$abcdefghijklmnopqrstuvwxyz1234567890', 'Encargado', 'Encargado'),
-('cajero@espigadewaza.com', '$2y$10$abcdefghijklmnopqrstuvwxyz1234567890', 'Cajero', 'Cajero'),
-('panadero@espigadewaza.com', '$2y$10$abcdefghijklmnopqrstuvwxyz1234567890', 'Panadero', 'Panadero');
+('admin@espigadewaza.com', '$2y$10$T/3ZRIqBs7w8OCd20zGgwu88NaGmhFIN7tR9weJfDMzP8UoQUJm3m', 'Administrador', 'Administrador'),
+('encargado@espigadewaza.com', '$2y$10$T/3ZRIqBs7w8OCd20zGgwu88NaGmhFIN7tR9weJfDMzP8UoQUJm3m', 'Encargado', 'Encargado'),
+('cajero@espigadewaza.com', '$2y$10$T/3ZRIqBs7w8OCd20zGgwu88NaGmhFIN7tR9weJfDMzP8UoQUJm3m', 'Cajero', 'Cajero'),
+('panadero@espigadewaza.com', '$2y$10$T/3ZRIqBs7w8OCd20zGgwu88NaGmhFIN7tR9weJfDMzP8UoQUJm3m', 'Panadero', 'Panadero');
 
 -- Insertar productos de prueba
 INSERT INTO products (nombre, categoria, precio) VALUES

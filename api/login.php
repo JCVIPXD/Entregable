@@ -46,8 +46,8 @@ if ($result->num_rows === 0) {
 
 $user = $result->fetch_assoc();
 
-// Verificar contraseña (para demo usamos comparación simple)
-if ($password !== 'demo123') { // En producción usar password_verify()
+// Verificar contraseña con hash bcrypt
+if (!password_verify($password, $user['password'])) {
     http_response_code(401);
     echo json_encode(['error' => 'Credenciales inválidas']);
     exit();

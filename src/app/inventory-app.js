@@ -1,116 +1,124 @@
-// inventory-app.js
-// Gestión de inventario y movimientos de insumos
-
-let inventoryMovements = [];
-let insumos = {
-    harina: { name: 'Harina Premium', unit: 'kg', stock: 2.5, minStock: 10 },
-    levadura: { name: 'Levadura', unit: 'g', stock: 150, minStock: 500 },
-    sal: { name: 'Sal Marina', unit: 'kg', stock: 8, minStock: 5 },
-    mantequilla: { name: 'Mantequilla', unit: 'kg', stock: 5.2, minStock: 3 }
-};
+// inventory-app.js - Conectado con API real
+const API_BASE = '../../api';
 
 document.addEventListener('DOMContentLoaded', () => {
-    const movementForm = document.getElementById('movementForm');
-    if (movementForm) {
-        movementForm.addEventListener('submit', handleMovementSubmit);
-    }
+    checkAuth();
+    loadInventory();
+
+    document.getElementById('movementForm')?.addEventListener('submit', handleMovementSubmit);
+    document.getElementById('logoutBtn')?.addEventListener('click', e => { e.preventDefault(); logout(); });
 });
 
-function handleMovementSubmit(e) {
+async function loadInventory() {
+    try {
+        const res = await fetchWithAuth(`${API_BASE}/inventario.php`);
+        if (!res) return;
+        const data = await res.json();
+
+        renderAlerts(data.insumos);
+        renderInsumoSelect(data.insumos);
+        renderInsumosTable(data.insumos);
+        renderMovimientos(data.movimientos);
+    } catch (e) {
+        console.error('Error cargando inventario:', e);
+    }
+}
+
+function renderAlerts(insumos) {
+    const container = document.getElementById('alertsGrid');
+    if (!container) return;
+    const criticos = insumos.filter(i => i.stock_status !== 'normal');
+    container.innerHTML = criticos.length === 0
+        ? '<p class="uk-text-muted">Sin alertas de stock crítico.</p>'
+        : criticos.map(i => `
+            <div class="uk-width-1-1@s uk-width-1-3@m">
+                <div class="alert-card uk-card uk-card-body uk-background-${i.stock_status === 'critico' ? 'danger' : 'warning'}">
+                    <p class="uk-text-small uk-text-uppercase uk-margin-remove">${i.nombre}</p>
+                    <div class="uk-text-large uk-margin-small-top">${i.stock_actual} ${i.unidad}</div>
+                    <p class="uk-text-small uk-text-muted">Mínimo: ${i.stock_minimo} ${i.unidad}</p>
+                </div>
+            </div>`).join('');
+}
+
+function renderInsumoSelect(insumos) {
+    const sel = document.getElementById('insumoSelect');
+    if (!sel) return;
+    sel.innerHTML = '<option value="">Selecciona insumo...</option>' +
+        insumos.map(i => `<option value="${i.id}">${i.nombre} (${i.stock_actual} ${i.unidad})</option>`).join('');
+}
+
+function renderInsumosTable(insumos) {
+    const tbody = document.getElementById('insumosList');
+    if (!tbody) return;
+    tbody.innerHTML = insumos.map(i => {
+        const badge = { critico: 'uk-badge-danger', bajo: 'uk-badge-warning', normal: 'uk-badge-success' }[i.stock_status];
+        const label = { critico: 'Crítico', bajo: 'Bajo', normal: 'Normal' }[i.stock_status];
+        const cls = { critico: 'text-danger', bajo: 'text-warning', normal: 'text-success' }[i.stock_status];
+        return `<tr>
+            <td>${i.nombre}</td><td>${i.unidad}</td>
+            <td class="${cls}">${i.stock_actual}</td><td>${i.stock_minimo}</td>
+            <td><span class="uk-badge ${badge}">${label}</span></td>
+            <td><button class="uk-button uk-button-small uk-button-default">Editar</button></td>
+        </tr>`;
+    }).join('');
+}
+
+function renderMovimientos(movimientos) {
+    const tbody = document.getElementById('movimientosList');
+    if (!tbody) return;
+    tbody.innerHTML = movimientos.map(m => `
+        <tr>
+            <td>${new Date(m.created_at).toLocaleString('es-ES')}</td>
+            <td>${m.insumo}</td>
+            <td><span class="uk-badge ${m.tipo === 'entrada' ? '' : m.tipo === 'salida' ? 'uk-badge-warning' : 'uk-badge-secondary'}">${m.tipo}</span></td>
+            <td>${m.tipo === 'entrada' ? '+' : m.tipo === 'salida' ? '-' : '±'}${m.cantidad}</td>
+            <td>${m.usuario || '-'}</td>
+        </tr>`).join('');
+}
+
+async function handleMovementSubmit(e) {
     e.preventDefault();
 
-    const insumoSelect = document.getElementById('insumoSelect');
-    const tipoMovimiento = document.getElementById('tipoMovimiento');
-    const cantidad = parseFloat(document.getElementById('cantidad').value);
-    const observaciones = document.getElementById('observaciones').value;
-    const statusEl = document.getElementById('movementStatus');
+    const insumo_id = document.getElementById('insumoSelect').value;
+    const tipo      = document.getElementById('tipoMovimiento').value;
+    const cantidad  = parseFloat(document.getElementById('cantidad').value);
+    const obs       = document.getElementById('observaciones').value;
+    const statusEl  = document.getElementById('movementStatus');
+    const btn       = document.querySelector('#movementForm button[type="submit"]');
 
-    if (!insumoSelect.value || !tipoMovimiento.value || !cantidad) {
+    if (!insumo_id || !tipo || !cantidad) {
         statusEl.textContent = '❌ Completa todos los campos requeridos';
         statusEl.style.color = '#d74c3b';
         return;
     }
 
-    // Registrar movimiento
-    const movement = {
-        id: Date.now(),
-        insumo: insumos[insumoSelect.value].name,
-        tipo: tipoMovimiento.value,
-        cantidad: cantidad,
-        observaciones: observaciones,
-        timestamp: new Date().toLocaleString('es-ES')
-    };
+    btn.disabled = true;
+    statusEl.textContent = 'Registrando...';
+    statusEl.style.color = '#b8893c';
 
-    inventoryMovements.push(movement);
+    try {
+        const res = await fetchWithAuth(`${API_BASE}/inventario.php`, {
+            method: 'POST',
+            body: JSON.stringify({ insumo_id, tipo, cantidad, observaciones: obs })
+        });
+        const data = await res.json();
 
-    // Actualizar stock
-    const insumo = insumos[insumoSelect.value];
-    if (tipoMovimiento.value === 'entrada') {
-        insumo.stock += cantidad;
-    } else if (tipoMovimiento.value === 'salida') {
-        insumo.stock = Math.max(0, insumo.stock - cantidad);
-    } else if (tipoMovimiento.value === 'ajuste') {
-        insumo.stock += cantidad; // ajuste puede ser positivo o negativo
+        if (!res.ok) {
+            statusEl.textContent = '❌ ' + (data.error || 'Error al registrar');
+            statusEl.style.color = '#d74c3b';
+            return;
+        }
+
+        statusEl.textContent = `✅ Movimiento registrado. Nuevo stock: ${data.nuevo_stock}`;
+        statusEl.style.color = '#5fb96a';
+        document.getElementById('movementForm').reset();
+        loadInventory();
+        setTimeout(() => { statusEl.textContent = ''; }, 4000);
+    } catch (e) {
+        statusEl.textContent = '❌ Error de conexión';
+        statusEl.style.color = '#d74c3b';
+    } finally {
+        btn.disabled = false;
     }
-
-    // Feedback
-    statusEl.textContent = '✅ Movimiento registrado correctamente';
-    statusEl.style.color = '#5fb96a';
-
-    // Limpiar formulario
-    movementForm.reset();
-
-    // Actualizar tabla
-    updateInventoryTable();
-
-    // Limpiar mensaje después de 3s
-    setTimeout(() => {
-        statusEl.textContent = '';
-    }, 3000);
 }
 
-function updateInventoryTable() {
-    const listBody = document.getElementById('insumosList');
-    if (!listBody) return;
-
-    listBody.innerHTML = '';
-
-    Object.entries(insumos).forEach(([key, insumo]) => {
-        const isLow = insumo.stock <= insumo.minStock;
-        const isCritical = insumo.stock < insumo.minStock * 0.5;
-
-        let badge = '<span class="uk-badge uk-badge-success">Normal</span>';
-        if (isCritical) {
-            badge = '<span class="uk-badge uk-badge-danger">Crítico</span>';
-        } else if (isLow) {
-            badge = '<span class="uk-badge uk-badge-warning">Bajo</span>';
-        }
-
-        let stockClass = 'text-success';
-        if (isCritical) {
-            stockClass = 'text-danger';
-        } else if (isLow) {
-            stockClass = 'text-warning';
-        }
-
-        const row = `
-            <tr>
-                <td><strong>${insumo.name}</strong></td>
-                <td>${insumo.unit}</td>
-                <td class="${stockClass}">${insumo.stock}</td>
-                <td>${insumo.minStock}</td>
-                <td>${badge}</td>
-                <td>
-                    <button class="uk-button uk-button-small uk-button-default">Editar</button>
-                    <button class="uk-button uk-button-small uk-button-secondary">Ver Movimientos</button>
-                </td>
-            </tr>
-        `;
-        listBody.insertAdjacentHTML('beforeend', row);
-    });
-}
-
-// Inicializar tabla al cargar
-document.addEventListener('DOMContentLoaded', () => {
-    updateInventoryTable();
-});

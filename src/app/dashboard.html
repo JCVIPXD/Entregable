@@ -52,8 +52,8 @@
                     <article class="uk-card uk-card-default kpi-card uk-text-center">
                         <div class="uk-card-body">
                             <p class="kpi-label">Ventas Hoy</p>
-                            <p class="kpi-value">$3,840</p>
-                            <small class="uk-text-muted">+9% vs ayer</small>
+                            <p class="kpi-value" id="kpiVentas">—</p>
+                            <small class="uk-text-muted" id="kpiVentasNum">cargando...</small>
                         </div>
                     </article>
                 </div>
@@ -61,7 +61,7 @@
                     <article class="uk-card uk-card-default kpi-card uk-text-center">
                         <div class="uk-card-body">
                             <p class="kpi-label">Producción</p>
-                            <p class="kpi-value">94%</p>
+                            <p class="kpi-value" id="kpiProduccion">—</p>
                             <small class="uk-text-muted">del plan diario</small>
                         </div>
                     </article>
@@ -70,8 +70,8 @@
                     <article class="uk-card uk-card-default kpi-card uk-text-center">
                         <div class="uk-card-body">
                             <p class="kpi-label">Stock Crítico</p>
-                            <p class="kpi-value" style="color: #a4492c;">3</p>
-                            <small class="uk-text-muted">productos</small>
+                            <p class="kpi-value" id="kpiStock" style="color: #a4492c;">—</p>
+                            <small class="uk-text-muted" id="kpiPedidos">cargando...</small>
                         </div>
                     </article>
                 </div>
@@ -174,6 +174,20 @@
             e.preventDefault();
             logout();
         });
+
+        // KPIs reales
+        (async () => {
+            try {
+                const res = await fetchWithAuth('../../api/dashboard.php');
+                if (!res || !res.ok) return;
+                const d = await res.json();
+                document.getElementById('kpiVentas').textContent = '€' + d.ventas_hoy;
+                document.getElementById('kpiVentasNum').textContent = d.num_ventas + ' ventas';
+                document.getElementById('kpiProduccion').textContent = d.produccion_pct + '%';
+                document.getElementById('kpiStock').textContent = d.stock_critico;
+                document.getElementById('kpiPedidos').textContent = d.pedidos_pendientes + ' pedidos pendientes';
+            } catch (e) { /* silencioso */ }
+        })();
     </script>
 </body>
 
