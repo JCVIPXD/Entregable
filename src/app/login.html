@@ -9,55 +9,68 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&family=Manrope:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
         rel="stylesheet" />
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.21.16/dist/css/uikit.min.css" />
+    <link rel="stylesheet" href="./uikit-theme.css" />
 </head>
 
-<body class="login-page">
+<body class="login-premium-page">
     <div class="bg-grain" aria-hidden="true"></div>
 
-    <main class="login-shell reveal in-view" aria-labelledby="loginTitle">
-        <section class="login-visual">
-            <p class="eyebrow">Acceso Privado</p>
-            <h1 id="loginTitle" class="script-title">Maison de Pan</h1>
-            <p>
-                Inicia sesion para administrar ventas, inventario y produccion de la panaderia con la misma
-                precision y elegancia de tu marca.
-            </p>
-        </section>
+    <div class="uk-container uk-container-large uk-padding-large">
+        <main class="uk-card uk-card-default login-shell" aria-labelledby="loginTitle">
+            <div class="uk-grid-collapse uk-child-width-1-2@m" uk-grid>
+                <section class="login-visual uk-light uk-flex uk-flex-middle" uk-scrollspy="cls: uk-animation-fade; delay: 120">
+                    <div>
+                        <p class="eyebrow">Acceso Privado</p>
+                        <h1 id="loginTitle" class="script-title">Atelier du Pain</h1>
+                        <p class="uk-margin-small-top">
+                            Ingresa al panel para gestionar ventas, inventario y produccion con una experiencia
+                            refinada, moderna y consistente.
+                        </p>
+                    </div>
+                </section>
 
-        <section class="login-form-wrap" aria-label="Formulario de ingreso">
-            <h2>Bienvenido de nuevo</h2>
-            <p>Ingresa tus credenciales para acceder al panel operativo.</p>
+                <section class="login-form-wrap" aria-label="Formulario de ingreso" uk-scrollspy="cls: uk-animation-slide-right-small; delay: 160">
+                    <h2 class="uk-margin-remove-bottom">Bienvenido de nuevo</h2>
+                    <p class="uk-text-muted uk-margin-small-top">Ingresa tus credenciales para acceder al panel operativo.</p>
 
-            <form id="loginForm" class="login-form" novalidate>
-                <label for="emailInput">Correo</label>
-                <div class="field-row">
-                    <input id="emailInput" name="email" type="email" placeholder="admin@espigadewaza.com" required />
-                </div>
+                    <form id="loginForm" class="uk-form-stacked uk-margin-top" novalidate>
+                        <div class="uk-margin">
+                            <label class="uk-form-label" for="emailInput">Correo</label>
+                            <div class="uk-form-controls">
+                                <input class="uk-input" id="emailInput" name="email" type="email" placeholder="admin@espigadewaza.com" required />
+                            </div>
+                        </div>
 
-                <label for="passInput">Clave</label>
-                <div class="field-row">
-                    <input id="passInput" name="password" type="password" placeholder="********" required />
-                    <button type="button" id="togglePass" class="toggle-pass" aria-label="Mostrar clave">Ver</button>
-                </div>
+                        <div class="uk-margin">
+                            <label class="uk-form-label" for="passInput">Clave</label>
+                            <div class="uk-inline uk-width-1-1">
+                                <input class="uk-input" id="passInput" name="password" type="password" placeholder="********" required />
+                                <button type="button" id="togglePass" class="uk-button uk-button-default login-eye" aria-label="Mostrar clave">Ver</button>
+                            </div>
+                        </div>
 
-                <div class="form-options">
-                    <label class="checkbox" for="rememberMe">
-                        <input id="rememberMe" type="checkbox" />
-                        Recordarme
-                    </label>
-                    <a class="link-soft" href="./index.html">Volver al inicio</a>
-                </div>
+                        <div class="uk-flex uk-flex-between uk-flex-middle uk-margin-small-bottom login-meta">
+                            <label for="rememberMe" class="uk-flex uk-flex-middle uk-gap-small">
+                                <input id="rememberMe" class="uk-checkbox" type="checkbox" />
+                                <span>Recordarme</span>
+                            </label>
+                            <a class="link-soft" href="./index.html">Volver al inicio</a>
+                        </div>
 
-                <button type="submit" class="btn btn-primary btn-block">Entrar al sistema</button>
-                <p id="loginStatus" class="login-status" role="status" aria-live="polite"></p>
-            </form>
-        </section>
-    </main>
+                        <button type="submit" class="uk-button uk-button-primary uk-width-1-1 login-submit">Entrar al sistema</button>
+                        <p id="loginStatus" class="login-status uk-margin-small-top" role="status" aria-live="polite"></p>
+                    </form>
+                </section>
+            </div>
+        </main>
+    </div>
 
     <script src="./app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.21.16/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.21.16/dist/js/uikit-icons.min.js"></script>
 </body>
 
 </html>
