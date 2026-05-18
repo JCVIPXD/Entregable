@@ -13,9 +13,14 @@
         rel="stylesheet" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.21.16/dist/css/uikit.min.css" />
     <link rel="stylesheet" href="./dashboard-theme.css" />
+    <script src="./auth.js"></script>
 </head>
 
 <body class="dashboard-page">
+    <script>
+        // Verificar autenticación antes de cargar
+        const user = checkAuth();
+    </script>
     <div class="bg-grain" aria-hidden="true"></div>
 
     <header class="dashboard-header uk-box-shadow-small">
@@ -28,8 +33,8 @@
                 </div>
                 <div class="uk-navbar-right">
                     <ul class="uk-navbar-nav">
-                        <li><a href="#" class="uk-link-reset">Admin</a></li>
-                        <li><a href="./index.html" class="uk-link-reset">Salir</a></li>
+                        <li><a href="#" id="userDisplay" class="uk-link-reset">Admin</a></li>
+                        <li><a href="#" id="logoutBtn" class="uk-link-reset">Salir</a></li>
                     </ul>
                 </div>
             </nav>
@@ -157,6 +162,19 @@
     <script src="./app.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/uikit@3.21.16/dist/js/uikit.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/uikit@3.21.16/dist/js/uikit-icons.min.js"></script>
+    <script>
+        // Mostrar usuario actual
+        const currentUser = getCurrentUser();
+        if (currentUser) {
+            document.getElementById('userDisplay').textContent = currentUser.nombre || currentUser.email;
+        }
+
+        // Event listener para logout
+        document.getElementById('logoutBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            logout();
+        });
+    </script>
 </body>
 
 </html>

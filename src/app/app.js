@@ -84,7 +84,7 @@ if (togglePass && passInput) {
 }
 
 if (loginForm && emailInput && passInput && loginStatus) {
-    loginForm.addEventListener("submit", (event) => {
+    loginForm.addEventListener("submit", async (event) => {
         event.preventDefault();
 
         const email = emailInput.value.trim();
@@ -99,18 +99,58 @@ if (loginForm && emailInput && passInput && loginStatus) {
 
         if (submitBtn) {
             submitBtn.classList.add("is-loading");
+            submitBtn.disabled = true;
         }
 
         loginStatus.textContent = "Validando acceso...";
         loginStatus.style.color = "#5b4a3f";
 
-        window.setTimeout(() => {
-            if (submitBtn) {
-                submitBtn.classList.remove("is-loading");
+        try {
+            // Enviar credenciales a la API
+            const response = await fetch('../api/login.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    email: email,
+                    password: pass
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                loginStatus.textContent = data.error || "Error en la autenticación";
+                loginStatus.style.color = "#a4492c";
+                if (submitBtn) {
+                    submitBtn.classList.remove("is-loading");
+                    submitBtn.disabled = false;
+                }
+                return;
             }
+
+            // Guardar token y datos del usuario
+            localStorage.setItem('authToken', data.token);
+            localStorage.setItem('user', JSON.stringify(data.user));
 
             loginStatus.textContent = "Acceso concedido. Redirigiendo al panel...";
             loginStatus.style.color = "#2a1e18";
-        }, 900);
+
+            // Redirigir al dashboard después de 1s
+            setTimeout(() => {
+                window.location.href = './dashboard.html';
+            }, 1000);
+
+        } catch (error) {
+            console.error('Error:', error);
+            loginStatus.textContent = "Error de conexión. Intenta nuevamente.";
+            loginStatus.style.color = "#a4492c";
+            
+            if (submitBtn) {
+                submitBtn.classList.remove("is-loading");
+                submitBtn.disabled = false;
+            }
+        }
     });
 }
