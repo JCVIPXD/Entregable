@@ -53,7 +53,7 @@
                         <div class="uk-card-body">
                             <p class="kpi-label">Ventas Hoy</p>
                             <p class="kpi-value" id="kpiVentas">—</p>
-                            <small class="uk-text-muted" id="kpiVentasNum">cargando...</small>
+                            <small class="uk-text-muted kpi-sub" id="kpiVentasNum">cargando...</small>
                         </div>
                     </article>
                 </div>
@@ -70,20 +70,23 @@
                     <article class="uk-card uk-card-default kpi-card uk-text-center">
                         <div class="uk-card-body">
                             <p class="kpi-label">Stock Crítico</p>
-                            <p class="kpi-value" id="kpiStock" style="color: #a4492c;">—</p>
-                            <small class="uk-text-muted" id="kpiPedidos">cargando...</small>
+                            <p class="kpi-value kpi-danger" id="kpiStock">—</p>
+                            <small class="uk-text-muted kpi-sub" id="kpiPedidos">cargando...</small>
                         </div>
                     </article>
                 </div>
             </div>
 
             <section class="uk-margin-top">
-                <h2 class="uk-heading-line"><span>Accesos Rápidos</span></h2>
+                <h2 class="section-title">Accesos Rápidos</h2>
                 <div class="uk-grid-small" uk-grid>
                     <div class="uk-width-1-1 uk-width-1-2@m">
                         <a href="./pos.html" class="uk-card uk-card-hover uk-card-default module-card">
                             <div class="uk-card-body">
-                                <h3>Registrar Venta</h3>
+                                <div class="module-head">
+                                    <span class="module-icon" uk-icon="icon: cart"></span>
+                                    <h3>Registrar Venta</h3>
+                                </div>
                                 <p>Cobrar y generar comprobante rápidamente.</p>
                             </div>
                         </a>
@@ -91,7 +94,10 @@
                     <div class="uk-width-1-1 uk-width-1-2@m">
                         <a href="./inventario.html" class="uk-card uk-card-hover uk-card-default module-card">
                             <div class="uk-card-body">
-                                <h3>Inventario</h3>
+                                <div class="module-head">
+                                    <span class="module-icon" uk-icon="icon: database"></span>
+                                    <h3>Inventario</h3>
+                                </div>
                                 <p>Control de entradas y salidas.</p>
                             </div>
                         </a>
@@ -99,7 +105,10 @@
                     <div class="uk-width-1-1 uk-width-1-2@m">
                         <a href="./produccion.html" class="uk-card uk-card-hover uk-card-default module-card">
                             <div class="uk-card-body">
-                                <h3>Producción</h3>
+                                <div class="module-head">
+                                    <span class="module-icon" uk-icon="icon: nut"></span>
+                                    <h3>Producción</h3>
+                                </div>
                                 <p>Plan diario y comparativa realización.</p>
                             </div>
                         </a>
@@ -107,7 +116,10 @@
                     <div class="uk-width-1-1 uk-width-1-2@m">
                         <a href="./pedidos.html" class="uk-card uk-card-hover uk-card-default module-card">
                             <div class="uk-card-body">
-                                <h3>Pedidos</h3>
+                                <div class="module-head">
+                                    <span class="module-icon" uk-icon="icon: file-edit"></span>
+                                    <h3>Pedidos</h3>
+                                </div>
                                 <p>Seguimiento de encargos especiales.</p>
                             </div>
                         </a>
@@ -116,7 +128,7 @@
             </section>
 
             <section class="uk-margin-top uk-margin-bottom">
-                <h2 class="uk-heading-line"><span>Últimos Registros</span></h2>
+                <h2 class="section-title">Últimos Registros</h2>
                 <div class="uk-overflow-auto">
                     <table class="uk-table uk-table-divider uk-table-small">
                         <thead>
@@ -127,24 +139,9 @@
                                 <th>Hora</th>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody id="recentRecordsBody">
                             <tr>
-                                <td><span class="uk-badge uk-badge-success">Venta</span></td>
-                                <td>Pan artesanal x3</td>
-                                <td>$10.50</td>
-                                <td>14:32</td>
-                            </tr>
-                            <tr>
-                                <td><span class="uk-badge">Entrada</span></td>
-                                <td>Harina integral 25kg</td>
-                                <td>—</td>
-                                <td>13:15</td>
-                            </tr>
-                            <tr>
-                                <td><span class="uk-badge uk-badge-success">Venta</span></td>
-                                <td>Pastel premium</td>
-                                <td>$18.00</td>
-                                <td>12:48</td>
+                                <td colspan="4" class="uk-text-center uk-text-muted">Cargando registros...</td>
                             </tr>
                         </tbody>
                     </table>
@@ -186,8 +183,63 @@
                 document.getElementById('kpiProduccion').textContent = d.produccion_pct + '%';
                 document.getElementById('kpiStock').textContent = d.stock_critico;
                 document.getElementById('kpiPedidos').textContent = d.pedidos_pendientes + ' pedidos pendientes';
+
+                renderRecentRecords(d.recent || []);
             } catch (e) { /* silencioso */ }
         })();
+
+        function typeMeta(tipo) {
+            const map = {
+                venta: { label: 'Venta', cls: 'uk-badge uk-badge-success' },
+                inventario_entrada: { label: 'Entrada', cls: 'uk-badge' },
+                inventario_salida: { label: 'Salida', cls: 'uk-badge uk-badge-warning' },
+                inventario_ajuste: { label: 'Ajuste', cls: 'uk-badge' },
+                pedido_pendiente: { label: 'Pedido Pendiente', cls: 'uk-badge' },
+                pedido_en_produccion: { label: 'En Producción', cls: 'uk-badge uk-badge-warning' },
+                pedido_listo: { label: 'Pedido Listo', cls: 'uk-badge uk-badge-success' },
+                pedido_entregado: { label: 'Entregado', cls: 'uk-badge uk-badge-success' },
+                pedido_cancelado: { label: 'Cancelado', cls: 'uk-badge uk-badge-danger' }
+            };
+            return map[tipo] || { label: tipo, cls: 'uk-badge' };
+        }
+
+        function formatTime(isoDate) {
+            const d = new Date(isoDate);
+            if (Number.isNaN(d.getTime())) return '—';
+            return d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replaceAll('&', '&amp;')
+                .replaceAll('<', '&lt;')
+                .replaceAll('>', '&gt;')
+                .replaceAll('"', '&quot;')
+                .replaceAll("'", '&#39;');
+        }
+
+        function renderRecentRecords(records) {
+            const tbody = document.getElementById('recentRecordsBody');
+            if (!tbody) return;
+
+            if (!records.length) {
+                tbody.innerHTML = '<tr><td colspan="4" class="uk-text-center uk-text-muted">Sin registros recientes.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = records.map((r) => {
+                const meta = typeMeta(r.tipo);
+                const monto = r.monto ? `€${r.monto}` : '—';
+                return `
+                    <tr>
+                        <td><span class="${meta.cls}">${meta.label}</span></td>
+                        <td>${escapeHtml(r.descripcion || '')}</td>
+                        <td>${monto}</td>
+                        <td>${formatTime(r.created_at)}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
     </script>
 </body>
 
