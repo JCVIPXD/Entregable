@@ -1,0 +1,175 @@
+:root {
+  --bg: #f7f2e9;
+  --surface: #fffdf9;
+  --ink: #2a1e18;
+  --ink-soft: #65564b;
+  --gold: #b8893c;
+  --gold-dark: #8f6728;
+  --line: #d7c4a4;
+}
+
+body.dashboard-page {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 0% 0%, #fff5dd 0%, transparent 45%),
+    radial-gradient(circle at 100% 25%, #f2ddc8 0%, transparent 40%),
+    var(--bg);
+}
+
+.bg-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.14;
+  background-image: url("https://www.transparenttextures.com/patterns/paper-fibers.png");
+  z-index: -1;
+}
+
+.dashboard-header {
+  background: rgba(255, 253, 249, 0.96);
+  border-bottom: 1px solid var(--line);
+  padding: 0.5rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.uk-logo {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.brand-icon {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.dashboard-main {
+  padding: 2rem 0;
+  min-height: 70vh;
+}
+
+.uk-heading-line > span {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.kpi-card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(47, 33, 23, 0.08);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(47, 33, 23, 0.12);
+}
+
+.kpi-card .uk-card-body {
+  padding: 1.2rem 0.8rem;
+}
+
+.kpi-label {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.kpi-value {
+  margin: 0.4rem 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--gold-dark);
+}
+
+.module-card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  text-decoration: none;
+  color: var(--ink);
+  box-shadow: 0 4px 12px rgba(47, 33, 23, 0.08);
+  transition: all 220ms ease;
+}
+
+.module-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(47, 33, 23, 0.14);
+  border-color: var(--gold);
+}
+
+.module-card h3 {
+  font-family: "Cormorant Garamond", serif;
+  margin: 0 0 0.4rem;
+  font-size: 1.35rem;
+  color: var(--ink);
+}
+
+.module-card p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.uk-table {
+  background: var(--surface);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(47, 33, 23, 0.08);
+}
+
+.uk-table thead {
+  background: linear-gradient(135deg, rgba(184, 137, 60, 0.08), rgba(143, 103, 40, 0.06));
+}
+
+.uk-table th {
+  color: var(--ink);
+  font-weight: 700;
+  border-color: var(--line);
+}
+
+.uk-table td {
+  border-color: var(--line);
+}
+
+.uk-badge-success {
+  background: rgba(42, 30, 24, 0.9);
+  color: #fff;
+}
+
+.uk-badge {
+  background: rgba(184, 137, 60, 0.2);
+  color: var(--gold-dark);
+}
+
+.dashboard-footer {
+  padding: 1.5rem 0;
+  color: var(--ink-soft);
+  border-top: 1px solid var(--line);
+  margin-top: 2rem;
+}
+
+@media (min-width: 960px) {
+  .dashboard-main {
+    padding: 2.5rem 0;
+  }
+}

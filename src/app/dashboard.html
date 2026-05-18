@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | La Espiga de Oro Waza</title>
+    <meta name="description" content="Panel operativo del sistema de gestión de panadería premium." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.21.16/dist/css/uikit.min.css" />
+    <link rel="stylesheet" href="./dashboard-theme.css" />
+</head>
+
+<body class="dashboard-page">
+    <div class="bg-grain" aria-hidden="true"></div>
+
+    <header class="dashboard-header uk-box-shadow-small">
+        <div class="uk-container">
+            <nav class="uk-navbar-container uk-navbar" uk-navbar>
+                <div class="uk-navbar-left">
+                    <a class="uk-navbar-item uk-logo" href="./dashboard.html">
+                        <span class="brand-icon">LE</span> Espiga de Oro
+                    </a>
+                </div>
+                <div class="uk-navbar-right">
+                    <ul class="uk-navbar-nav">
+                        <li><a href="#" class="uk-link-reset">Admin</a></li>
+                        <li><a href="./index.html" class="uk-link-reset">Salir</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="dashboard-main">
+        <div class="uk-container">
+            <section class="uk-margin-top uk-margin-bottom">
+                <h1 class="uk-heading-line uk-text-center"><span>Panel de Control</span></h1>
+            </section>
+
+            <div class="uk-grid-small uk-margin-top" uk-grid>
+                <div class="uk-width-1-1 uk-width-1-3@m">
+                    <article class="uk-card uk-card-default kpi-card uk-text-center">
+                        <div class="uk-card-body">
+                            <p class="kpi-label">Ventas Hoy</p>
+                            <p class="kpi-value">$3,840</p>
+                            <small class="uk-text-muted">+9% vs ayer</small>
+                        </div>
+                    </article>
+                </div>
+                <div class="uk-width-1-1 uk-width-1-3@m">
+                    <article class="uk-card uk-card-default kpi-card uk-text-center">
+                        <div class="uk-card-body">
+                            <p class="kpi-label">Producción</p>
+                            <p class="kpi-value">94%</p>
+                            <small class="uk-text-muted">del plan diario</small>
+                        </div>
+                    </article>
+                </div>
+                <div class="uk-width-1-1 uk-width-1-3@m">
+                    <article class="uk-card uk-card-default kpi-card uk-text-center">
+                        <div class="uk-card-body">
+                            <p class="kpi-label">Stock Crítico</p>
+                            <p class="kpi-value" style="color: #a4492c;">3</p>
+                            <small class="uk-text-muted">productos</small>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <section class="uk-margin-top">
+                <h2 class="uk-heading-line"><span>Accesos Rápidos</span></h2>
+                <div class="uk-grid-small" uk-grid>
+                    <div class="uk-width-1-1 uk-width-1-2@m">
+                        <a href="#" class="uk-card uk-card-hover uk-card-default module-card">
+                            <div class="uk-card-body">
+                                <h3>Registrar Venta</h3>
+                                <p>Cobrar y generar comprobante rápidamente.</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="uk-width-1-1 uk-width-1-2@m">
+                        <a href="#" class="uk-card uk-card-hover uk-card-default module-card">
+                            <div class="uk-card-body">
+                                <h3>Inventario</h3>
+                                <p>Control de entradas y salidas.</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="uk-width-1-1 uk-width-1-2@m">
+                        <a href="#" class="uk-card uk-card-hover uk-card-default module-card">
+                            <div class="uk-card-body">
+                                <h3>Producción</h3>
+                                <p>Plan diario y comparativa realización.</p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="uk-width-1-1 uk-width-1-2@m">
+                        <a href="#" class="uk-card uk-card-hover uk-card-default module-card">
+                            <div class="uk-card-body">
+                                <h3>Pedidos</h3>
+                                <p>Seguimiento de encargos especiales.</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="uk-margin-top uk-margin-bottom">
+                <h2 class="uk-heading-line"><span>Últimos Registros</span></h2>
+                <div class="uk-overflow-auto">
+                    <table class="uk-table uk-table-divider uk-table-small">
+                        <thead>
+                            <tr>
+                                <th>Tipo</th>
+                                <th>Descripción</th>
+                                <th>Monto</th>
+                                <th>Hora</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="uk-badge uk-badge-success">Venta</span></td>
+                                <td>Pan artesanal x3</td>
+                                <td>$10.50</td>
+                                <td>14:32</td>
+                            </tr>
+                            <tr>
+                                <td><span class="uk-badge">Entrada</span></td>
+                                <td>Harina integral 25kg</td>
+                                <td>—</td>
+                                <td>13:15</td>
+                            </tr>
+                            <tr>
+                                <td><span class="uk-badge uk-badge-success">Venta</span></td>
+                                <td>Pastel premium</td>
+                                <td>$18.00</td>
+                                <td>12:48</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="dashboard-footer">
+        <div class="uk-container uk-text-center">
+            <p class="uk-margin-small">Sistema de Gestión Premium v1.0</p>
+        </div>
+    </footer>
+
+    <script src="./app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.21.16/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.21.16/dist/js/uikit-icons.min.js"></script>
+</body>
+
+</html>
