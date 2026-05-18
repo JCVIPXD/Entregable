@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Punto de Venta | La Espiga de Oro Waza</title>
+    <meta name="description" content="Sistema de punto de venta para registrar transacciones." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.21.16/dist/css/uikit.min.css" />
+    <link rel="stylesheet" href="./pos-theme.css" />
+</head>
+
+<body class="pos-page">
+    <div class="bg-grain" aria-hidden="true"></div>
+
+    <header class="pos-header">
+        <div class="uk-container">
+            <nav class="uk-flex uk-flex-between uk-flex-middle">
+                <a href="./dashboard.html" class="uk-logo">
+                    <span class="brand-icon">LE</span> POS
+                </a>
+                <div>
+                    <span class="time-display" id="timeDisplay">--:--</span>
+                    <a href="./dashboard.html" class="uk-button uk-button-default uk-button-small">Volver</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="pos-main uk-container uk-container-xsmall">
+        <div class="uk-grid uk-grid-small uk-child-width-1-2@m" uk-grid>
+            <section class="pos-products">
+                <h2 class="uk-heading-line"><span>Productos</span></h2>
+
+                <div class="products-list" id="productsList">
+                    <button type="button" class="product-btn" data-price="3.50" data-name="Pan Artesanal">
+                        <span class="product-name">Pan Artesanal</span>
+                        <span class="product-price">$3.50</span>
+                    </button>
+                    <button type="button" class="product-btn" data-price="18.00" data-name="Pastel Premium">
+                        <span class="product-name">Pastel Premium</span>
+                        <span class="product-price">$18.00</span>
+                    </button>
+                    <button type="button" class="product-btn" data-price="2.80" data-name="Café Especial">
+                        <span class="product-name">Café Especial</span>
+                        <span class="product-price">$2.80</span>
+                    </button>
+                    <button type="button" class="product-btn" data-price="5.50" data-name="Croissant">
+                        <span class="product-name">Croissant</span>
+                        <span class="product-price">$5.50</span>
+                    </button>
+                    <button type="button" class="product-btn" data-price="12.00" data-name="Tarta de Frutos">
+                        <span class="product-name">Tarta Frutos</span>
+                        <span class="product-price">$12.00</span>
+                    </button>
+                    <button type="button" class="product-btn" data-price="4.20" data-name="Medialunas">
+                        <span class="product-name">Medialunas</span>
+                        <span class="product-price">$4.20</span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="pos-checkout">
+                <h2 class="uk-heading-line"><span>Carrito</span></h2>
+
+                <div class="cart-items" id="cartItems">
+                    <p class="uk-text-muted uk-text-center">Selecciona productos</p>
+                </div>
+
+                <div class="uk-divider-icon uk-margin"></div>
+
+                <div class="cart-summary">
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <strong id="subtotal">$0.00</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>Descuento</span>
+                        <input type="number" id="discount" min="0" max="100" step="1" placeholder="%" class="uk-input uk-form-small" />
+                    </div>
+                    <div class="summary-row summary-total">
+                        <span>Total</span>
+                        <strong id="total">$0.00</strong>
+                    </div>
+                </div>
+
+                <div class="uk-margin-small-top">
+                    <button id="payBtn" class="uk-button uk-button-primary uk-width-1-1 pos-pay-btn" disabled>
+                        Cobrar
+                    </button>
+                    <button id="cancelBtn" class="uk-button uk-button-default uk-width-1-1 uk-margin-small-top">
+                        Cancelar Venta
+                    </button>
+                </div>
+
+                <p id="payStatus" class="pay-status uk-margin-small-top" role="status" aria-live="polite"></p>
+            </section>
+        </div>
+    </main>
+
+    <script src="./pos-app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.21.16/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.21.16/dist/js/uikit-icons.min.js"></script>
+</body>
+
+</html>
