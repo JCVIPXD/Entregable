@@ -17,6 +17,8 @@ body.login-premium-page {
   min-height: 100vh;
   font-family: "Manrope", sans-serif;
   color: var(--ink);
+  display: grid;
+  place-items: center;
   background:
     radial-gradient(circle at 0% 0%, #fff5dd 0%, transparent 42%),
     radial-gradient(circle at 100% 20%, #f2ddc8 0%, transparent 36%),
@@ -32,74 +34,93 @@ body.login-premium-page {
   z-index: -1;
 }
 
-.login-shell {
-  border-radius: 24px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  box-shadow: 0 20px 46px rgba(47, 33, 23, 0.18);
+.login-container {
+  width: min(480px, 90vw);
+  padding: 1rem;
 }
 
-.login-visual {
-  min-height: 290px;
-  padding: 1.5rem;
-  background:
-    linear-gradient(165deg, rgba(39, 24, 16, 0.56), rgba(28, 20, 15, 0.72)),
-    url("https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&fit=crop&w=1600&q=80") center/cover;
+.login-card {
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 30px rgba(47, 33, 23, 0.14);
+  padding: 0;
+  overflow: hidden;
+  background: rgba(255, 253, 249, 0.98);
+}
+
+.login-header {
+  padding: 1.3rem 1.3rem 0.9rem;
+  background: linear-gradient(165deg, rgba(39, 24, 16, 0.65), rgba(28, 20, 15, 0.78)),
+    url("https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&fit=crop&w=800&q=80") center/cover;
+  color: #fff;
 }
 
 .eyebrow {
   margin: 0;
-  color: #e3cfa9;
-  letter-spacing: 0.09em;
+  color: #e8d5b1;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  font-size: 0.74rem;
+  font-size: 0.7rem;
   font-weight: 700;
 }
 
 .script-title {
-  margin: 0.2rem 0 0.3rem;
+  margin: 0.15rem 0 0;
   font-family: "Allura", cursive;
   font-weight: 400;
-  font-size: clamp(2.5rem, 6.5vw, 4.2rem);
-  line-height: 0.95;
-  text-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 0.9;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
-.login-visual p {
-  margin: 0;
-  max-width: 30ch;
-}
-
-.login-form-wrap {
-  padding: 1.5rem;
-  background: rgba(255, 253, 248, 0.97);
-}
-
-.login-form-wrap h2 {
-  font-family: "Cormorant Garamond", serif;
-  font-size: clamp(2rem, 4vw, 3rem);
+.uk-form-stacked {
+  padding: 1.3rem;
 }
 
 .login-eye {
   position: absolute;
-  right: 6px;
+  right: 8px;
   top: 50%;
   transform: translateY(-50%);
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: #f5ecde;
-  min-height: 34px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  background: #fafafa;
+  min-height: 32px;
+  font-size: 0.8rem;
+  font-weight: 600;
 }
 
-.login-meta {
+.login-eye:hover {
+  background: #f0f0f0;
+}
+
+.login-options {
+  font-size: 0.9rem;
   color: var(--ink-soft);
-  font-size: 0.95rem;
+  margin-bottom: 0.8rem;
+}
+
+.login-submit {
+  border-radius: 999px;
+  min-height: 44px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  background: linear-gradient(130deg, var(--gold), var(--gold-dark));
+  border: 0;
+  color: #fff;
+}
+
+.login-status {
+  min-height: 1.3rem;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
 }
 
 .link-soft {
   color: var(--gold-dark);
   text-decoration: none;
   font-weight: 600;
+  font-size: 0.9rem;
 }
 
 .link-soft:hover,
@@ -107,23 +128,9 @@ body.login-premium-page {
   text-decoration: underline;
 }
 
-.login-submit.uk-button-primary {
-  border-radius: 999px;
-  min-height: 48px;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  background: linear-gradient(130deg, var(--gold), var(--gold-dark));
-  border: 0;
-}
-
-.login-submit.uk-button-primary:hover {
+.login-submit:hover {
   transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgba(143, 103, 40, 0.35);
-}
-
-.login-status {
-  min-height: 1.5rem;
-  color: var(--ink-soft);
+  box-shadow: 0 6px 16px rgba(143, 103, 40, 0.3);
 }
 
 .is-loading {
@@ -133,9 +140,9 @@ body.login-premium-page {
 
 .is-loading::after {
   content: "";
-  width: 16px;
-  height: 16px;
-  margin-left: 0.55rem;
+  width: 14px;
+  height: 14px;
+  margin-left: 0.5rem;
   border: 2px solid rgba(255, 255, 255, 0.6);
   border-top-color: #fff;
   border-radius: 50%;
@@ -151,13 +158,13 @@ body.login-premium-page {
 }
 
 :focus-visible {
-  outline: 3px solid rgba(184, 137, 60, 0.42);
+  outline: 3px solid rgba(184, 137, 60, 0.35);
   outline-offset: 2px;
 }
 
 @media (min-width: 960px) {
-  .login-visual,
-  .login-form-wrap {
-    padding: 2rem;
+  .login-header,
+  .uk-form-stacked {
+    padding: 1.5rem;
   }
 }

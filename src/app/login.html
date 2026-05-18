@@ -18,53 +18,41 @@
 <body class="login-premium-page">
     <div class="bg-grain" aria-hidden="true"></div>
 
-    <div class="uk-container uk-container-large uk-padding-large">
-        <main class="uk-card uk-card-default login-shell" aria-labelledby="loginTitle">
-            <div class="uk-grid-collapse uk-child-width-1-2@m" uk-grid>
-                <section class="login-visual uk-light uk-flex uk-flex-middle" uk-scrollspy="cls: uk-animation-fade; delay: 120">
-                    <div>
-                        <p class="eyebrow">Acceso Privado</p>
-                        <h1 id="loginTitle" class="script-title">Atelier du Pain</h1>
-                        <p class="uk-margin-small-top">
-                            Ingresa al panel para gestionar ventas, inventario y produccion con una experiencia
-                            refinada, moderna y consistente.
-                        </p>
-                    </div>
-                </section>
-
-                <section class="login-form-wrap" aria-label="Formulario de ingreso" uk-scrollspy="cls: uk-animation-slide-right-small; delay: 160">
-                    <h2 class="uk-margin-remove-bottom">Bienvenido de nuevo</h2>
-                    <p class="uk-text-muted uk-margin-small-top">Ingresa tus credenciales para acceder al panel operativo.</p>
-
-                    <form id="loginForm" class="uk-form-stacked uk-margin-top" novalidate>
-                        <div class="uk-margin">
-                            <label class="uk-form-label" for="emailInput">Correo</label>
-                            <div class="uk-form-controls">
-                                <input class="uk-input" id="emailInput" name="email" type="email" placeholder="admin@espigadewaza.com" required />
-                            </div>
-                        </div>
-
-                        <div class="uk-margin">
-                            <label class="uk-form-label" for="passInput">Clave</label>
-                            <div class="uk-inline uk-width-1-1">
-                                <input class="uk-input" id="passInput" name="password" type="password" placeholder="********" required />
-                                <button type="button" id="togglePass" class="uk-button uk-button-default login-eye" aria-label="Mostrar clave">Ver</button>
-                            </div>
-                        </div>
-
-                        <div class="uk-flex uk-flex-between uk-flex-middle uk-margin-small-bottom login-meta">
-                            <label for="rememberMe" class="uk-flex uk-flex-middle uk-gap-small">
-                                <input id="rememberMe" class="uk-checkbox" type="checkbox" />
-                                <span>Recordarme</span>
-                            </label>
-                            <a class="link-soft" href="./index.html">Volver al inicio</a>
-                        </div>
-
-                        <button type="submit" class="uk-button uk-button-primary uk-width-1-1 login-submit">Entrar al sistema</button>
-                        <p id="loginStatus" class="login-status uk-margin-small-top" role="status" aria-live="polite"></p>
-                    </form>
-                </section>
+    <div class="login-container" uk-scrollspy="cls: uk-animation-fade; delay: 150">
+        <main class="uk-card login-card" aria-labelledby="loginTitle">
+            <div class="login-header">
+                <p class="eyebrow">Acceso Privado</p>
+                <h1 id="loginTitle" class="script-title">Atelier du Pain</h1>
             </div>
+
+            <form id="loginForm" class="uk-form-stacked" novalidate>
+                <div class="uk-margin-small">
+                    <label class="uk-form-label" for="emailInput">Correo</label>
+                    <input class="uk-input" id="emailInput" name="email" type="email"
+                        placeholder="admin@espigadewaza.com" required />
+                </div>
+
+                <div class="uk-margin-small">
+                    <label class="uk-form-label" for="passInput">Clave</label>
+                    <div class="uk-inline uk-width-1-1">
+                        <input class="uk-input" id="passInput" name="password" type="password"
+                            placeholder="Tu clave" required />
+                        <button type="button" id="togglePass" class="uk-button login-eye"
+                            aria-label="Mostrar clave">Ver</button>
+                    </div>
+                </div>
+
+                <div class="uk-flex uk-flex-between uk-flex-middle uk-margin-small-bottom login-options">
+                    <label for="rememberMe" class="uk-flex uk-flex-middle uk-gap-small">
+                        <input id="rememberMe" class="uk-checkbox" type="checkbox" />
+                        <span class="uk-text-small">Recordarme</span>
+                    </label>
+                    <a class="link-soft" href="./index.html">Volver</a>
+                </div>
+
+                <button type="submit" class="uk-button login-submit uk-width-1-1">Entrar</button>
+                <p id="loginStatus" class="login-status uk-margin-remove" role="status" aria-live="polite"></p>
+            </form>
         </main>
     </div>
 
