@@ -1,16 +1,16 @@
 // pos-app.js - Conectado con API real
 const API_BASE = '../../api';
 
-const productsList  = document.getElementById("productsList");
-const cartItems     = document.getElementById("cartItems");
-const subtotalEl    = document.getElementById("subtotal");
+const productsList = document.getElementById("productsList");
+const cartItems = document.getElementById("cartItems");
+const subtotalEl = document.getElementById("subtotal");
 const discountInput = document.getElementById("discount");
-const totalEl       = document.getElementById("total");
-const payBtn        = document.getElementById("payBtn");
-const cancelBtn     = document.getElementById("cancelBtn");
-const payStatus     = document.getElementById("payStatus");
-const timeDisplay   = document.getElementById("timeDisplay");
-const payMethod     = document.getElementById("payMethod");
+const totalEl = document.getElementById("total");
+const payBtn = document.getElementById("payBtn");
+const cancelBtn = document.getElementById("cancelBtn");
+const payStatus = document.getElementById("payStatus");
+const timeDisplay = document.getElementById("timeDisplay");
+const payMethod = document.getElementById("payMethod");
 
 let cart = {};          // { name: { product_id, price, qty } }
 let allProducts = [];   // cache de productos del servidor
@@ -104,9 +104,9 @@ function updateCart() {
 
     subtotalEl.textContent = `€${subtotal.toFixed(2)}`;
 
-    const discountPct    = parseFloat(discountInput?.value) || 0;
+    const discountPct = parseFloat(discountInput?.value) || 0;
     const discountAmount = subtotal * (discountPct / 100);
-    const total          = subtotal - discountAmount;
+    const total = subtotal - discountAmount;
 
     totalEl.textContent = `€${total.toFixed(2)}`;
 }
@@ -132,13 +132,13 @@ if (payBtn) {
         payStatus.style.color = "#65564b";
 
         const subtotal = Object.values(cart).reduce((s, i) => s + i.price * i.qty, 0);
-        const discountPct    = parseFloat(discountInput?.value) || 0;
+        const discountPct = parseFloat(discountInput?.value) || 0;
         const discountAmount = subtotal * (discountPct / 100);
 
         const items = Object.entries(cart).map(([, item]) => ({
             product_id: item.product_id,
-            precio:     item.price,
-            qty:        item.qty
+            precio: item.price,
+            qty: item.qty
         }));
 
         try {
@@ -146,8 +146,8 @@ if (payBtn) {
                 method: 'POST',
                 body: JSON.stringify({
                     items,
-                    descuento:    discountAmount,
-                    metodo_pago:  payMethod?.value || 'efectivo'
+                    descuento: discountAmount,
+                    metodo_pago: payMethod?.value || 'efectivo'
                 })
             });
             const data = await res.json();

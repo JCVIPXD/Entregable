@@ -107,7 +107,7 @@ if (loginForm && emailInput && passInput && loginStatus) {
 
         try {
             // Enviar credenciales a la API
-            const response = await fetch('../api/login.php', {
+            const response = await fetch('../../api/login.php', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -118,7 +118,13 @@ if (loginForm && emailInput && passInput && loginStatus) {
                 })
             });
 
-            const data = await response.json();
+            let data;
+            const contentType = response.headers.get('content-type') || '';
+            if (contentType.includes('application/json')) {
+                data = await response.json();
+            } else {
+                throw new Error('Respuesta invalida del servidor (no JSON)');
+            }
 
             if (!response.ok) {
                 loginStatus.textContent = data.error || "Error en la autenticación";
@@ -146,7 +152,7 @@ if (loginForm && emailInput && passInput && loginStatus) {
             console.error('Error:', error);
             loginStatus.textContent = "Error de conexión. Intenta nuevamente.";
             loginStatus.style.color = "#a4492c";
-            
+
             if (submitBtn) {
                 submitBtn.classList.remove("is-loading");
                 submitBtn.disabled = false;

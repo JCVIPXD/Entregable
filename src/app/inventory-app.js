@@ -80,11 +80,11 @@ async function handleMovementSubmit(e) {
     e.preventDefault();
 
     const insumo_id = document.getElementById('insumoSelect').value;
-    const tipo      = document.getElementById('tipoMovimiento').value;
-    const cantidad  = parseFloat(document.getElementById('cantidad').value);
-    const obs       = document.getElementById('observaciones').value;
-    const statusEl  = document.getElementById('movementStatus');
-    const btn       = document.querySelector('#movementForm button[type="submit"]');
+    const tipo = document.getElementById('tipoMovimiento').value;
+    const cantidad = parseFloat(document.getElementById('cantidad').value);
+    const obs = document.getElementById('observaciones').value;
+    const statusEl = document.getElementById('movementStatus');
+    const btn = document.querySelector('#movementForm button[type="submit"]');
 
     if (!insumo_id || !tipo || !cantidad) {
         statusEl.textContent = '❌ Completa todos los campos requeridos';
