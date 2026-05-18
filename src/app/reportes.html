@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reportes | La Espiga de Oro Waza</title>
+    <meta name="description" content="Analitica operativa para ventas, produccion, inventario y pedidos." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.21.16/dist/css/uikit.min.css" />
+    <link rel="stylesheet" href="./reports-theme.css" />
+    <script src="./auth.js"></script>
+</head>
+
+<body class="reports-page">
+    <script>
+        checkAuth();
+    </script>
+
+    <div class="bg-grain" aria-hidden="true"></div>
+
+    <header class="reports-header">
+        <div class="uk-container">
+            <nav class="uk-navbar-container uk-navbar" uk-navbar>
+                <div class="uk-navbar-left">
+                    <a class="uk-navbar-item uk-logo" href="./dashboard.html">
+                        <span class="brand-icon">LE</span> Reportes
+                    </a>
+                </div>
+                <div class="uk-navbar-right">
+                    <ul class="uk-navbar-nav">
+                        <li><a href="./dashboard.html">Dashboard</a></li>
+                        <li><a href="#" id="logoutBtn">Salir</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="reports-main">
+        <div class="uk-container">
+            <section class="hero">
+                <h1>Centro de Reportes</h1>
+                <p>Vista consolidada para presentar rendimiento comercial y operativo en tiempo real.</p>
+            </section>
+
+            <section class="filters uk-card uk-card-default uk-card-body">
+                <div class="uk-grid-small" uk-grid>
+                    <div class="uk-width-1-1 uk-width-1-4@m">
+                        <label class="uk-form-label" for="fromDate">Desde</label>
+                        <input class="uk-input" id="fromDate" type="date" />
+                    </div>
+                    <div class="uk-width-1-1 uk-width-1-4@m">
+                        <label class="uk-form-label" for="toDate">Hasta</label>
+                        <input class="uk-input" id="toDate" type="date" />
+                    </div>
+                    <div class="uk-width-1-1 uk-width-1-2@m actions-wrap">
+                        <button class="uk-button uk-button-primary" id="refreshBtn" type="button">Actualizar</button>
+                        <button class="uk-button uk-button-default" id="csvBtn" type="button">Exportar CSV</button>
+                        <span id="filtersStatus" class="filters-status" role="status" aria-live="polite"></span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="kpi-grid uk-grid-small uk-margin-top" uk-grid>
+                <div class="uk-width-1-1 uk-width-1-4@m">
+                    <article class="kpi-card">
+                        <p class="kpi-label">Ventas</p>
+                        <p class="kpi-value" id="kpiVentas">€0.00</p>
+                        <small id="kpiNumVentas">0 ventas</small>
+                    </article>
+                </div>
+                <div class="uk-width-1-1 uk-width-1-4@m">
+                    <article class="kpi-card">
+                        <p class="kpi-label">Ticket Promedio</p>
+                        <p class="kpi-value" id="kpiTicket">€0.00</p>
+                        <small>por venta</small>
+                    </article>
+                </div>
+                <div class="uk-width-1-1 uk-width-1-4@m">
+                    <article class="kpi-card">
+                        <p class="kpi-label">Pedidos</p>
+                        <p class="kpi-value" id="kpiPedidos">€0.00</p>
+                        <small id="kpiNumPedidos">0 pedidos</small>
+                    </article>
+                </div>
+                <div class="uk-width-1-1 uk-width-1-4@m">
+                    <article class="kpi-card">
+                        <p class="kpi-label">Produccion</p>
+                        <p class="kpi-value" id="kpiProduccion">0%</p>
+                        <small id="kpiStockCritico">0 en stock critico</small>
+                    </article>
+                </div>
+            </section>
+
+            <section class="uk-grid-small uk-margin-top" uk-grid>
+                <div class="uk-width-1-1 uk-width-1-2@m">
+                    <article class="panel uk-card uk-card-default uk-card-body">
+                        <h2>Ventas por Dia</h2>
+                        <div id="ventasChart" class="bars-wrap"></div>
+                    </article>
+                </div>
+                <div class="uk-width-1-1 uk-width-1-2@m">
+                    <article class="panel uk-card uk-card-default uk-card-body">
+                        <h2>Top Productos</h2>
+                        <div class="uk-overflow-auto">
+                            <table class="uk-table uk-table-divider uk-table-small">
+                                <thead>
+                                    <tr>
+                                        <th>Producto</th>
+                                        <th>Unidades</th>
+                                        <th>Ingreso</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="topProductosBody">
+                                    <tr>
+                                        <td colspan="3" class="uk-text-center uk-text-muted">Cargando...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="uk-grid-small uk-margin-top uk-margin-bottom" uk-grid>
+                <div class="uk-width-1-1 uk-width-1-2@m">
+                    <article class="panel uk-card uk-card-default uk-card-body">
+                        <h2>Estado de Pedidos</h2>
+                        <ul class="status-list" id="pedidosEstadoList"></ul>
+                    </article>
+                </div>
+                <div class="uk-width-1-1 uk-width-1-2@m">
+                    <article class="panel uk-card uk-card-default uk-card-body">
+                        <h2>Insumos Criticos</h2>
+                        <ul class="status-list" id="insumosCriticosList"></ul>
+                    </article>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="./app.js"></script>
+    <script src="./reportes-app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.21.16/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.21.16/dist/js/uikit-icons.min.js"></script>
+</body>
+
+</html>

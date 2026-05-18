@@ -1,0 +1,204 @@
+:root {
+  --bg: #f7f2e9;
+  --surface: #fffdf9;
+  --ink: #2a1e18;
+  --ink-soft: #65564b;
+  --gold: #b8893c;
+  --gold-dark: #8f6728;
+  --line: #d7c4a4;
+  --danger: #a4492c;
+}
+
+body.reports-page {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 0% 0%, #fff5dd 0%, transparent 45%),
+    radial-gradient(circle at 100% 25%, #f2ddc8 0%, transparent 40%),
+    var(--bg);
+}
+
+.bg-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.14;
+  background-image: url("https://www.transparenttextures.com/patterns/paper-fibers.png");
+  z-index: -1;
+}
+
+.reports-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255, 253, 249, 0.96);
+  border-bottom: 1px solid var(--line);
+}
+
+.uk-logo {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.brand-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  margin-right: 0.45rem;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.reports-main {
+  padding: 1.6rem 0 2.2rem;
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2.1rem;
+}
+
+.hero p {
+  margin: 0.35rem 0 0;
+  color: var(--ink-soft);
+}
+
+.filters {
+  margin-top: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.actions-wrap {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.filters-status {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.kpi-card {
+  padding: 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg, #fffdf9, #fff7ec);
+  box-shadow: 0 4px 12px rgba(47, 33, 23, 0.08);
+}
+
+.kpi-label {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.kpi-value {
+  margin: 0.35rem 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--gold-dark);
+}
+
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.panel h2 {
+  margin: 0 0 0.85rem;
+  font-size: 1.1rem;
+  font-family: "Cormorant Garamond", serif;
+}
+
+.bars-wrap {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.6rem;
+  min-height: 200px;
+}
+
+.bar-item {
+  flex: 1;
+  min-width: 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.bar {
+  width: 100%;
+  border-radius: 10px 10px 4px 4px;
+  background: linear-gradient(180deg, var(--gold), var(--gold-dark));
+  min-height: 8px;
+}
+
+.bar-label {
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+}
+
+.status-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.status-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.status-list li:last-child {
+  border-bottom: none;
+}
+
+.badge-soft {
+  background: rgba(184, 137, 60, 0.2);
+  color: var(--gold-dark);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.15rem 0.55rem;
+}
+
+.text-danger {
+  color: var(--danger);
+}
+
+@media (max-width: 959px) {
+  .reports-main {
+    padding-top: 1rem;
+  }
+
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .kpi-value {
+    font-size: 1.7rem;
+  }
+
+  .bars-wrap {
+    min-height: 165px;
+  }
+}
