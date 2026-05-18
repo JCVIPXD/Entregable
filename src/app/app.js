@@ -7,6 +7,11 @@ const saleForm = document.getElementById("saleForm");
 const productSelect = document.getElementById("productSelect");
 const qtyInput = document.getElementById("qtyInput");
 const saleResult = document.getElementById("saleResult");
+const loginForm = document.getElementById("loginForm");
+const emailInput = document.getElementById("emailInput");
+const passInput = document.getElementById("passInput");
+const togglePass = document.getElementById("togglePass");
+const loginStatus = document.getElementById("loginStatus");
 
 if (menuToggle && mainMenu) {
     menuToggle.addEventListener("click", () => {
@@ -33,34 +38,79 @@ if ("IntersectionObserver" in window) {
     revealItems.forEach((item) => item.classList.add("in-view"));
 }
 
-filterButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-        const selected = btn.dataset.filter;
+if (filterButtons.length > 0) {
+    filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const selected = btn.dataset.filter;
 
-        filterButtons.forEach((b) => b.classList.remove("is-active"));
-        btn.classList.add("is-active");
+            filterButtons.forEach((b) => b.classList.remove("is-active"));
+            btn.classList.add("is-active");
 
-        productCards.forEach((card) => {
-            const cardType = card.dataset.category;
-            const visible = selected === "all" || selected === cardType;
-            card.hidden = !visible;
+            productCards.forEach((card) => {
+                const cardType = card.dataset.category;
+                const visible = selected === "all" || selected === cardType;
+                card.hidden = !visible;
+            });
         });
     });
-});
+}
 
-saleForm.addEventListener("submit", (event) => {
-    event.preventDefault();
+if (saleForm && productSelect && qtyInput && saleResult) {
+    saleForm.addEventListener("submit", (event) => {
+        event.preventDefault();
 
-    const unitPrice = Number(productSelect.value);
-    const quantity = Number(qtyInput.value);
+        const unitPrice = Number(productSelect.value);
+        const quantity = Number(qtyInput.value);
 
-    if (!unitPrice || quantity < 1) {
-        saleResult.textContent = "Completa los campos correctamente para calcular la venta.";
-        saleResult.style.color = "#a4492c";
-        return;
-    }
+        if (!unitPrice || quantity < 1) {
+            saleResult.textContent = "Completa los campos correctamente para calcular la venta.";
+            saleResult.style.color = "#a4492c";
+            return;
+        }
 
-    const total = unitPrice * quantity;
-    saleResult.textContent = `Total estimado: $${total.toFixed(2)}. Venta lista para confirmar.`;
-    saleResult.style.color = "#2a1e18";
-});
+        const total = unitPrice * quantity;
+        saleResult.textContent = `Total estimado: $${total.toFixed(2)}. Venta lista para confirmar.`;
+        saleResult.style.color = "#2a1e18";
+    });
+}
+
+if (togglePass && passInput) {
+    togglePass.addEventListener("click", () => {
+        const isHidden = passInput.type === "password";
+        passInput.type = isHidden ? "text" : "password";
+        togglePass.textContent = isHidden ? "Ocultar" : "Ver";
+        togglePass.setAttribute("aria-label", isHidden ? "Ocultar clave" : "Mostrar clave");
+    });
+}
+
+if (loginForm && emailInput && passInput && loginStatus) {
+    loginForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const email = emailInput.value.trim();
+        const pass = passInput.value.trim();
+        const submitBtn = loginForm.querySelector("button[type='submit']");
+
+        if (!email || !pass) {
+            loginStatus.textContent = "Completa correo y clave para continuar.";
+            loginStatus.style.color = "#a4492c";
+            return;
+        }
+
+        if (submitBtn) {
+            submitBtn.classList.add("is-loading");
+        }
+
+        loginStatus.textContent = "Validando acceso...";
+        loginStatus.style.color = "#5b4a3f";
+
+        window.setTimeout(() => {
+            if (submitBtn) {
+                submitBtn.classList.remove("is-loading");
+            }
+
+            loginStatus.textContent = "Acceso concedido. Redirigiendo al panel...";
+            loginStatus.style.color = "#2a1e18";
+        }, 900);
+    });
+}

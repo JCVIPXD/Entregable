@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login Premium | La Espiga de Oro Waza</title>
+    <meta name="description" content="Acceso seguro al sistema premium de gestion de panaderia." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&family=Manrope:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body class="login-page">
+    <div class="bg-grain" aria-hidden="true"></div>
+
+    <main class="login-shell reveal in-view" aria-labelledby="loginTitle">
+        <section class="login-visual">
+            <p class="eyebrow">Acceso Privado</p>
+            <h1 id="loginTitle" class="script-title">Maison de Pan</h1>
+            <p>
+                Inicia sesion para administrar ventas, inventario y produccion de la panaderia con la misma
+                precision y elegancia de tu marca.
+            </p>
+        </section>
+
+        <section class="login-form-wrap" aria-label="Formulario de ingreso">
+            <h2>Bienvenido de nuevo</h2>
+            <p>Ingresa tus credenciales para acceder al panel operativo.</p>
+
+            <form id="loginForm" class="login-form" novalidate>
+                <label for="emailInput">Correo</label>
+                <div class="field-row">
+                    <input id="emailInput" name="email" type="email" placeholder="admin@espigadewaza.com" required />
+                </div>
+
+                <label for="passInput">Clave</label>
+                <div class="field-row">
+                    <input id="passInput" name="password" type="password" placeholder="********" required />
+                    <button type="button" id="togglePass" class="toggle-pass" aria-label="Mostrar clave">Ver</button>
+                </div>
+
+                <div class="form-options">
+                    <label class="checkbox" for="rememberMe">
+                        <input id="rememberMe" type="checkbox" />
+                        Recordarme
+                    </label>
+                    <a class="link-soft" href="./index.html">Volver al inicio</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Entrar al sistema</button>
+                <p id="loginStatus" class="login-status" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+
+    <script src="./app.js"></script>
+</body>
+
+</html>
