@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>La Espiga de Oro Waza - Sistema Premium</title>
+    <meta name="description" content="Primera version UI del sistema de gestion para panaderia premium." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+    <div class="bg-grain" aria-hidden="true"></div>
+
+    <header class="site-header" id="inicio">
+        <nav class="nav container" aria-label="Principal">
+            <a href="#inicio" class="brand" aria-label="Ir al inicio">
+                <span class="brand-mark">LE</span>
+                <span class="brand-text">La Espiga de Oro Waza</span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainMenu">
+                Menu
+            </button>
+
+            <ul class="menu" id="mainMenu">
+                <li><a href="#panel">Panel</a></li>
+                <li><a href="#modulos">Modulos</a></li>
+                <li><a href="#productos">Productos</a></li>
+                <li><a href="#simulador">Simulador</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero container reveal" aria-labelledby="heroTitle">
+            <div class="hero-copy">
+                <p class="eyebrow">Sistema de Gestion Premium</p>
+                <h1 id="heroTitle">Control elegante para una panaderia de alto nivel</h1>
+                <p>
+                    Gestiona ventas, inventario, produccion y pedidos especiales en una interfaz limpia,
+                    rapida y moderna.
+                </p>
+                <div class="hero-actions">
+                    <a href="#simulador" class="btn btn-primary">Crear venta simulada</a>
+                    <a href="#modulos" class="btn btn-ghost">Ver modulos</a>
+                </div>
+            </div>
+
+            <aside class="hero-card" aria-label="Resumen diario">
+                <h2>Resumen de jornada</h2>
+                <ul>
+                    <li><span>Ventas de hoy</span><strong>$3,840</strong></li>
+                    <li><span>Pedidos activos</span><strong>18</strong></li>
+                    <li><span>Stock critico</span><strong>3 insumos</strong></li>
+                </ul>
+            </aside>
+        </section>
+
+        <section class="kpi container reveal" id="panel" aria-labelledby="panelTitle">
+            <div class="section-head">
+                <p class="eyebrow">Panel Operativo</p>
+                <h2 id="panelTitle">Vista rapida del negocio</h2>
+            </div>
+            <div class="kpi-grid">
+                <article class="kpi-card">
+                    <h3>Ticket promedio</h3>
+                    <p>$12.80</p>
+                    <small>+9% frente a ayer</small>
+                </article>
+                <article class="kpi-card">
+                    <h3>Produccion real</h3>
+                    <p>94%</p>
+                    <small>cumplimiento del plan diario</small>
+                </article>
+                <article class="kpi-card">
+                    <h3>Desperdicio</h3>
+                    <p>5.2%</p>
+                    <small>objetivo: menor a 6%</small>
+                </article>
+            </div>
+        </section>
+
+        <section class="modules container reveal" id="modulos" aria-labelledby="modulosTitle">
+            <div class="section-head">
+                <p class="eyebrow">Funcionalidades Clave</p>
+                <h2 id="modulosTitle">Accesos principales</h2>
+            </div>
+            <div class="module-grid">
+                <article class="module-card">
+                    <h3>Ventas</h3>
+                    <p>Registrar venta, cobrar y generar comprobante.</p>
+                    <button type="button">Abrir modulo</button>
+                </article>
+                <article class="module-card">
+                    <h3>Inventario</h3>
+                    <p>Entradas y salidas con alerta de stock critico.</p>
+                    <button type="button">Abrir modulo</button>
+                </article>
+                <article class="module-card">
+                    <h3>Produccion</h3>
+                    <p>Plan diario y comparacion planificado vs real.</p>
+                    <button type="button">Abrir modulo</button>
+                </article>
+                <article class="module-card">
+                    <h3>Pedidos</h3>
+                    <p>Seguimiento de encargos premium por cliente.</p>
+                    <button type="button">Abrir modulo</button>
+                </article>
+            </div>
+        </section>
+
+        <section class="products container reveal" id="productos" aria-labelledby="productosTitle">
+            <div class="section-head section-inline">
+                <div>
+                    <p class="eyebrow">Catalogo Curado</p>
+                    <h2 id="productosTitle">Productos destacados</h2>
+                </div>
+                <div class="filters" role="group" aria-label="Filtrar productos">
+                    <button class="filter-btn is-active" data-filter="all" type="button">Todos</button>
+                    <button class="filter-btn" data-filter="pan" type="button">Pan</button>
+                    <button class="filter-btn" data-filter="postre" type="button">Postres</button>
+                    <button class="filter-btn" data-filter="bebida" type="button">Bebidas</button>
+                </div>
+            </div>
+
+            <div class="product-grid" id="productGrid">
+                <article class="product-card" data-category="pan">
+                    <img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec?auto=format&fit=crop&w=800&q=80"
+                        alt="Pan artesanal dorado" />
+                    <div>
+                        <h3>Pan artesanal</h3>
+                        <p>Corteza fina y miga aireada.</p>
+                    </div>
+                </article>
+                <article class="product-card" data-category="postre">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80"
+                        alt="Pastel premium de chocolate" />
+                    <div>
+                        <h3>Pastel premium</h3>
+                        <p>Encargo especial para eventos.</p>
+                    </div>
+                </article>
+                <article class="product-card" data-category="bebida">
+                    <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=800&q=80"
+                        alt="Cafe de especialidad" />
+                    <div>
+                        <h3>Cafe de especialidad</h3>
+                        <p>Tueste medio, perfil achocolatado.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="simulator container reveal" id="simulador" aria-labelledby="simuladorTitle">
+            <div class="section-head">
+                <p class="eyebrow">Interaccion</p>
+                <h2 id="simuladorTitle">Simulador rapido de venta</h2>
+            </div>
+
+            <form id="saleForm" class="sale-form" novalidate>
+                <label>
+                    Producto
+                    <select id="productSelect" required>
+                        <option value="" selected>Selecciona un producto</option>
+                        <option value="3.50">Pan artesanal - $3.50</option>
+                        <option value="18.00">Pastel premium - $18.00</option>
+                        <option value="2.80">Cafe especial - $2.80</option>
+                    </select>
+                </label>
+
+                <label>
+                    Cantidad
+                    <input id="qtyInput" type="number" min="1" value="1" required />
+                </label>
+
+                <button type="submit" class="btn btn-primary">Calcular total</button>
+            </form>
+
+            <p id="saleResult" class="sale-result" role="status" aria-live="polite">
+                Selecciona producto y cantidad para obtener el total.
+            </p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>La Espiga de Oro Waza - UI v1 para sistema de gestion premium.</p>
+        </div>
+    </footer>
+
+    <script src="./app.js"></script>
+</body>
+
+</html>
