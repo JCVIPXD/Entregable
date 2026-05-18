@@ -1,0 +1,73 @@
+<mxfile host="app.diagrams.net" modified="2026-05-17T13:00:00.000Z" agent="Copilot" version="24.7.17" type="device">
+  <diagram id="secuencia-venta-simple-01" name="Secuencia Venta Simple">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="p1" value=":Cajero" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="40" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p2" value="/UI Punto de venta" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="290" y="40" width="150" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3" value="/Venta controller" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="530" y="40" width="150" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p4" value="/Venta model" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="760" y="40" width="130" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p5" value="/DB" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="970" y="40" width="110" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="l1" value="" style="shape=line;strokeWidth=1;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="140" y="90" width="1" height="450" as="geometry" />
+        </mxCell>
+        <mxCell id="l2" value="" style="shape=line;strokeWidth=1;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="365" y="90" width="1" height="450" as="geometry" />
+        </mxCell>
+        <mxCell id="l3" value="" style="shape=line;strokeWidth=1;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="605" y="90" width="1" height="450" as="geometry" />
+        </mxCell>
+        <mxCell id="l4" value="" style="shape=line;strokeWidth=1;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="825" y="90" width="1" height="450" as="geometry" />
+        </mxCell>
+        <mxCell id="l5" value="" style="shape=line;strokeWidth=1;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1025" y="90" width="1" height="450" as="geometry" />
+        </mxCell>
+
+        <mxCell id="m1" value="Escribe productos y cantidades" edge="1" parent="1" source="p1" target="p2" style="endArrow=block;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m2" value="Click confirmar venta" edge="1" parent="1" source="p1" target="p2" style="endArrow=block;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="170" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m3" value="Valida datos" edge="1" parent="1" source="p2" target="p3" style="endArrow=block;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m4" value="Enviar objeto venta" edge="1" parent="1" source="p3" target="p4" style="endArrow=block;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m5" value="Guardar venta y stock" edge="1" parent="1" source="p4" target="p5" style="endArrow=block;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m6" value="Devuelve resultado" edge="1" parent="1" source="p5" target="p4" style="endArrow=open;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m7" value="Respuesta confirmacion" edge="1" parent="1" source="p4" target="p3" style="endArrow=open;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m8" value="Muestra comprobante" edge="1" parent="1" source="p3" target="p2" style="endArrow=open;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m9" value="Venta registrada" edge="1" parent="1" source="p2" target="p1" style="endArrow=open;dashed=1;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
